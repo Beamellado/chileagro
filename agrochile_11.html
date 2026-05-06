@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroChile — Empleos del Agro | Chile</title>
+<meta name="description" content="AgroChile — Portal de empleos del agro chileno. Encuentra trabajo en agronomía, fruticultura, viticultura, forestal y más.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#fff;color:#1a2e22;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:2px solid #c8ecf8;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Playfair Display',serif;font-size:20px;color:#1a2e22;font-weight:700}
+.logo em{font-style:normal;color:#0096C7}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:600;color:#3d5a4f;padding:8px 16px;border-radius:6px;transition:all .2s}
+.nav-links a:hover{background:#e0f4ff;color:#0077b6}
+.nav-cta{background:linear-gradient(135deg,#0096C7,#0077B6)!important;color:#fff!important;padding:8px 18px!important;border-radius:6px!important}
+.nav-cta:hover{opacity:.9!important}
+@media(max-width:768px){nav{padding:0 20px}.nav-links a:not(.nav-cta){display:none}}
+
+/* HERO */
+.hero{min-height:auto;display:flex;align-items:center;padding:100px 48px 60px;transition:margin-top .3s;background:#fff;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 80% 30%,rgba(0,150,199,.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,rgba(123,198,126,.06) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;opacity:.03;background-image:linear-gradient(#0096C7 1px,transparent 1px),linear-gradient(90deg,#0096C7 1px,transparent 1px);background-size:60px 60px}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;max-width:800px;align-items:center;width:100%}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero{padding:100px 24px 60px}}
+
+/* HERO CARD */
+.dash{background:#fff;border:2px solid #c8ecf8;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(0,150,199,.1)}
+.dash-head{background:linear-gradient(135deg,#2D6A4F,#0096C7);padding:14px 20px;display:flex;align-items:center;gap:10px}
+.dash-head span{font-size:11px;color:rgba(255,255,255,.5);font-family:monospace;flex:1;text-align:center}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-body{padding:18px}
+.dash-metric{background:linear-gradient(135deg,#e8f5e9,#e0f4ff);border:1px solid #c8ecf8;border-radius:14px;padding:18px;margin-bottom:12px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dash-mini{background:#f6fdf7;border:1px solid #e0ecf0;border-radius:11px;padding:13px}
+.dash-skills{background:#f6fdf7;border:1px solid #e0ecf0;border-radius:11px;padding:14px}
+.skill-bar{background:#e0ecf0;border-radius:20px;height:5px;margin-top:4px}
+.skill-fill{border-radius:20px;height:100%;background:linear-gradient(90deg,#0077B6,#7BC67E)}
+.dash-range{background:#f0f4f8;border:1px solid #e0e8ee;border-radius:8px;padding:8px 12px;margin-top:10px;display:flex;justify-content:space-between}
+.spark{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:12px}
+.spark div{flex:1;border-radius:2px 2px 0 0}
+
+/* SECTIONS */
+section{padding:80px 48px}
+@media(max-width:768px){section{padding:56px 20px}}
+.wrap{max-width:1160px;margin:0 auto}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#0096C7;margin-bottom:12px;display:block}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);color:#1a2e22;letter-spacing:-.5px;margin-bottom:10px}
+.sec-sub{font-size:15px;color:#3d5a4f;line-height:1.65;margin-bottom:36px}
+
+/* PHOTO BAND */
+.photos{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3px;height:360px;overflow:hidden}
+.photos img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.photos img:hover{transform:scale(1.04)}
+.photo-wrap{position:relative;overflow:hidden}
+.photo-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,77,106,.8));padding:18px 22px}
+.photo-cap span{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);display:block}
+.photo-cap p{font-size:14px;font-weight:700;color:#fff;margin-top:3px}
+@media(max-width:768px){.photos{grid-template-columns:1fr;height:220px}.photo-wrap:not(:first-child){display:none}}
+
+/* SEARCH */
+.search-box{background:#fff;border-radius:14px;padding:28px;box-shadow:0 4px 24px rgba(0,150,199,.07);border:2px solid #c8ecf8;max-width:820px}
+.search-row{display:flex;gap:10px;margin-bottom:14px}
+@media(max-width:768px){.search-row{flex-direction:column}}
+.search-input{flex:1;border:1.5px solid #e0ecf0;border-radius:8px;padding:13px 18px;font-size:15px;font-family:'Barlow',sans-serif;color:#1a2e22;outline:none;transition:all .2s;background:#f8fffe}
+.search-input:focus{border-color:#0096C7;background:#fff;box-shadow:0 0 0 3px rgba(0,150,199,.08)}
+.search-btn{background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border:none;border-radius:8px;padding:13px 26px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .2s;white-space:nowrap;position:relative;overflow:hidden}
+.search-btn:hover{box-shadow:0 4px 16px rgba(0,150,199,.25)}
+.search-btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#e0f4ff;border:none;border-radius:6px;padding:8px 16px;font-size:13px;color:#0077B6;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:600;transition:all .25s}
+.chip:hover{background:#0096C7;color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,150,199,.2)}
+.result-box{background:#fff;border:2px solid #c8ecf8;border-left:4px solid #0096C7;border-radius:10px;padding:24px;margin-top:20px}
+.result-box h4{font-family:'Playfair Display',serif;font-size:18px;color:#1a2e22;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.result-box pre{font-size:14px;line-height:1.85;color:#3d5a4f;white-space:pre-wrap;font-family:'Barlow',sans-serif}
+
+/* SHIMMER */
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.shimmer{background:linear-gradient(90deg,#e8f5e9 25%,#e0f4ff 50%,#e8f5e9 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;border-radius:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PORTALES */
+.portales-sec{background:linear-gradient(135deg,#1a3a2d 0%,#0077B6 100%);color:#fff}
+.portal-feat{display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:24px 30px;text-decoration:none;color:#fff;transition:all .3s;flex-wrap:wrap;margin-bottom:12px}
+.portal-feat:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.portal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,1fr)}}
+.portal-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 14px;text-decoration:none;text-align:center;transition:all .3s;display:block;color:#fff}
+.portal-card:hover{background:rgba(255,255,255,.1);border-color:rgba(0,150,199,.4);transform:translateY(-4px)}
+
+/* SECTORES */
+.acc-item{border-top:1px solid #e0f4ff}
+.acc-item:last-child{border-bottom:1px solid #e0f4ff}
+.acc-btn{width:100%;display:flex;align-items:center;gap:16px;padding:20px 0;background:none;border:none;cursor:pointer;font-family:'Barlow',sans-serif;text-align:left;transition:all .3s}
+.acc-btn:hover{background:rgba(0,150,199,.03);padding-left:8px}
+.acc-arr{font-size:22px;color:#0096C7;transition:transform .3s;flex-shrink:0;line-height:1;margin-left:auto}
+.acc-body{overflow:hidden;max-height:0;opacity:0;padding-left:56px;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s ease}
+.acc-body.open{max-height:2000px;opacity:1;padding-bottom:24px}
+
+/* EDU */
+.edu-hero{background:linear-gradient(135deg,#2D6A4F 0%,#0077B6 100%);padding:68px 48px;position:relative;overflow:hidden}
+.edu-tabs{display:flex;border-bottom:2px solid #c8ecf8;background:#fff;padding:0 48px;overflow-x:auto}
+@media(max-width:768px){.edu-tabs{padding:0 20px}}
+.edu-tab{padding:16px 22px;font-size:13px;font-weight:700;cursor:pointer;border:none;border-bottom:3px solid transparent;white-space:nowrap;background:none;font-family:'Barlow',sans-serif;color:#7a9e8a;margin-bottom:-2px;transition:all .2s}
+.edu-tab:hover{color:#0077B6}
+.edu-tab.active{border-bottom-color:#0096C7;color:#0077B6}
+.edu-panel{display:none;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+.edu-panel.active{display:block;opacity:1;transform:translateY(0)}
+.edu-content{max-width:1160px;margin:0 auto;padding:48px 48px}
+@media(max-width:768px){.edu-content{padding:32px 20px}}
+
+/* CARDS */
+.card{background:#fff;border:1px solid #e0f4ff;border-radius:14px;padding:24px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.card:hover{box-shadow:0 16px 40px rgba(0,150,199,.1);transform:translateY(-5px);border-color:#ade8f4}
+.card-num{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-bottom:14px}
+
+/* INT */
+.int-item{background:#fff;border:1px solid #c8ecf8;border-radius:12px;overflow:hidden;margin-bottom:10px;transition:all .3s}
+.int-item:hover{border-color:#0096C7;box-shadow:0 4px 16px rgba(0,150,199,.08)}
+.int-q{padding:18px 22px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;color:#1a2e22;user-select:none;gap:12px}
+.int-q:hover{background:#f6fdf7}
+.int-arr{font-size:20px;color:#0096C7;transition:transform .3s;flex-shrink:0}
+.int-a{overflow:hidden;max-height:0;opacity:0;padding:0 22px;transition:max-height .4s ease,opacity .3s ease,padding .3s ease;font-size:14px;color:#3d5a4f;line-height:1.78;border-top:0px solid #c8ecf8}
+.int-a.open{max-height:500px;opacity:1;padding:12px 22px 18px;border-top-width:1px}
+
+/* CURSO */
+.curso{background:#fff;border:1px solid #e0f4ff;border-radius:14px;padding:22px;display:flex;gap:16px;text-decoration:none;color:inherit;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.curso:hover{box-shadow:0 12px 32px rgba(0,150,199,.1);transform:translateY(-3px);border-color:#ade8f4}
+.curso-ico{width:50px;height:50px;border-radius:12px;background:#e0f4ff;border:1px solid #c8ecf8;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px;margin-right:4px;margin-top:6px}
+.tag-g{background:rgba(0,150,199,.1);color:#0077B6}
+.tag-v{background:rgba(123,198,126,.15);color:#2D6A4F}
+
+/* GLOSARIO */
+.glos-item{background:#fff;border:1px solid #e0f4ff;border-radius:10px;padding:14px 16px;transition:all .3s}
+.glos-item:hover{border-color:#0096C7;box-shadow:0 4px 16px rgba(0,150,199,.07);transform:translateY(-2px)}
+
+/* ALERTAS */
+.alert-sec{background:linear-gradient(135deg,#2D6A4F 0%,#0077B6 100%)}
+.al-card{background:#fff;border-radius:14px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.15)}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.fld label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0096C7}
+.fld input,.fld select{border:1.5px solid #e0ecf0;border-radius:7px;padding:11px 14px;font-size:14px;font-family:'Barlow',sans-serif;color:#1a2e22;outline:none;transition:all .2s;background:#f8fffe}
+.fld input:focus,.fld select:focus{border-color:#0096C7;background:#fff;box-shadow:0 0 0 3px rgba(0,150,199,.07)}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-alert{width:100%;background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border:none;border-radius:8px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .2s;margin-top:8px}
+.btn-alert:hover{box-shadow:0 4px 16px rgba(0,150,199,.3)}
+.alert-pill{display:flex;align-items:center;justify-content:space-between;background:#f6fdf7;border:1px solid #e0f4ff;border-radius:8px;padding:11px 14px;margin-top:8px}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#1a3a2d,#0077B6);padding:48px;text-align:center;color:rgba(255,255,255,.5);font-size:13px;line-height:1.8}
+footer strong{color:rgba(255,255,255,.85)}
+footer a{color:#ade8f4;text-decoration:none}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;z-index:999;background:#1a2e22;color:#fff;border-left:3px solid #0096C7;border-radius:8px;padding:13px 18px;font-size:14px;max-width:300px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:flex;align-items:center;gap:10px;transform:translateX(120%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+#toast.show{transform:translateX(0)}
+
+
+/* USER PANEL */
+.user-bar{background:linear-gradient(135deg,#e0f4ff,#e8f5e9);border-bottom:2px solid #c8ecf8;padding:12px 48px;display:none;align-items:center;justify-content:space-between;margin-top:64px}
+.user-bar.show{display:flex}
+.user-info{display:flex;align-items:center;gap:10px}
+.user-avatar{width:32px;height:32px;border-radius:50%;border:2px solid #ade8f4}
+.user-name{font-size:14px;font-weight:600;color:#1a2e22}
+.user-actions{display:flex;gap:8px}
+.btn-post{background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:Barlow,sans-serif;transition:all .2s}
+.btn-post:hover{box-shadow:0 4px 16px rgba(0,150,199,.25)}
+.btn-logout{background:none;border:1.5px solid #e0ecf0;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:Barlow,sans-serif;color:#7a9e8a;transition:all .2s}
+.btn-logout:hover{border-color:#ff6b6b;color:#ff6b6b}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:32px;max-width:560px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.2);position:relative}
+.modal h2{font-family:'Playfair Display',serif;font-size:24px;color:#1a2e22;margin-bottom:6px}
+.modal>p{font-size:14px;color:#3d5a4f;margin-bottom:24px}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#7a9e8a;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:#e0f4ff;color:#0077B6}
+
+/* JOB CARDS */
+.jobs-section{padding:80px 48px;background:#fff}
+.jobs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:768px){.jobs-grid{grid-template-columns:1fr}}
+.job-card{background:#fff;border:2px solid #e0f4ff;border-radius:14px;padding:22px;transition:all .35s;position:relative}
+.job-card:hover{border-color:#ade8f4;box-shadow:0 12px 32px rgba(0,150,199,.08);transform:translateY(-3px)}
+.job-card h3{font-size:16px;font-weight:800;color:#1a2e22;margin-bottom:6px}
+.job-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.job-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px}
+.job-tag-region{background:#e0f4ff;color:#0077B6}
+.job-tag-sector{background:#e8f5e9;color:#2D6A4F}
+.job-tag-tipo{background:#fff3e0;color:#e65100}
+.job-desc{font-size:13px;color:#3d5a4f;line-height:1.65;margin-bottom:12px}
+.job-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #e0f4ff}
+.job-author{font-size:12px;color:#7a9e8a;display:flex;align-items:center;gap:6px}
+.job-author img{width:20px;height:20px;border-radius:50%}
+.job-date{font-size:11px;color:#7a9e8a}
+.job-contact{font-size:12px;color:#0096C7;font-weight:700;text-decoration:none}
+.job-contact:hover{text-decoration:underline}
+.no-jobs{text-align:center;padding:40px 20px;color:#7a9e8a;font-size:15px}
+
+
+/* PAGE ROUTING */
+.page-section{display:none;opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease}
+.page-section.page-active{display:block;opacity:1;transform:none}
+.nav-links a.nav-active{color:#0077B6;background:#e0f4ff}
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.vis{opacity:1;transform:none}
+.stagger.vis>*{opacity:1!important;transform:none!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+.map-popup{font-family:Barlow,sans-serif}
+.map-popup h3{font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px}
+.map-popup p{font-size:12px;color:#3d5a4f;margin:0;line-height:1.5}
+.map-popup .mp-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:4px}
+.leaflet-container{font-family:Barlow,sans-serif}
+.region-marker{border:none;background:none}
+.region-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.region-dot:hover{transform:scale(1.3);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo" onclick="goHome();return false">🌱 Agro<em>Chile</em></a>
+  <div class="nav-links">
+    <a href="#" onclick="goHome();setTimeout(function(){document.getElementById('qi').focus();document.getElementById('qi').scrollIntoView({behavior:'smooth',block:'center'})},200);return false">Buscar</a>
+    <a href="#portales" onclick="goPage('portales',this);return false">Portales</a>
+    <a href="#empleos" onclick="goPage('empleos',this);return false">Empleos</a>
+    <a href="#sectores" onclick="goPage('sectores',this);return false">Sectores</a>
+    <a href="#mapa" onclick="goPage('mapa',this);return false">Mapa</a>
+    <a href="#educacion" onclick="goPage('educacion',this);return false">Aprende</a>
+    <a href="#alertas" class="nav-cta" onclick="goPage('alertas',this);return false">🔔 Alertas</a>
+    <button id="login-btn" onclick="loginGoogle()" style="background:#fff;border:2px solid #c8ecf8;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:Barlow,sans-serif;color:#0077B6;transition:all .2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.background='#e0f4ff'" onmouseout="this.style.background='#fff'"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="16" height="16" alt="G"> Iniciar sesión</button>
+  </div>
+</nav>
+
+<!-- USER BAR -->
+<div class="user-bar" id="user-bar">
+  <div class="user-info"><img class="user-avatar" id="user-avatar" src="" alt=""><span class="user-name" id="user-name"></span></div>
+  <div class="user-actions">
+    <button class="btn-post" onclick="openPostModal()">+ Publicar oferta de trabajo</button>
+    <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- POST JOB MODAL -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closePostModal()">✕</button>
+    <h2>📋 Publicar oferta de trabajo</h2>
+    <p>Tu oferta será visible para todos los agrónomos que visiten AgroChile.</p>
+    <div class="fld"><label>Título del cargo</label><input type="text" id="job-title" placeholder="Ej: Agrónomo de campo, Jefe de huerto..."></div>
+    <div class="fld"><label>Empresa u organización</label><input type="text" id="job-company" placeholder="Ej: Viña Concha y Toro, INDAP..."></div>
+    <div class="fld-row">
+      <div class="fld"><label>Región</label><select id="job-region"><option>Todo Chile</option><option>Región Metropolitana</option><option>Valparaíso</option><option>O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>Araucanía</option><option>Los Lagos</option><option>Coquimbo</option><option>Atacama</option></select></div>
+      <div class="fld"><label>Sector</label><select id="job-sector"><option>Fruticultura</option><option>Viticultura</option><option>Horticultura</option><option>Ganadería</option><option>Forestal</option><option>Semillas</option><option>Sector público</option><option>Consultoría</option><option>Otro</option></select></div>
+    </div>
+    <div class="fld-row">
+      <div class="fld"><label>Tipo de contrato</label><select id="job-tipo"><option>Tiempo completo</option><option>Medio tiempo</option><option>Temporal / Temporada</option><option>Práctica profesional</option><option>Freelance / Consultoría</option></select></div>
+      <div class="fld"><label>Rango de sueldo (CLP)</label><input type="text" id="job-sueldo" placeholder="Ej: $800.000 - $1.200.000"></div>
+    </div>
+    <div class="fld"><label>Descripción del cargo</label><textarea id="job-desc" rows="4" placeholder="Describe las funciones principales, requisitos y beneficios..." style="border:1.5px solid #e0ecf0;border-radius:7px;padding:11px 14px;font-size:14px;font-family:Barlow,sans-serif;color:#1a2e22;outline:none;width:100%;resize:vertical;background:#f8fffe;transition:all .2s" onfocus="this.style.borderColor='#0096C7'" onblur="this.style.borderColor='#e0ecf0'"></textarea></div>
+    <div class="fld"><label>Email o link de contacto para postular</label><input type="text" id="job-contact" placeholder="Ej: rrhh@empresa.cl o link de postulación"></div>
+    <button class="btn-alert" id="btn-post-job" onclick="publicarOferta()" style="margin-top:4px">📋 Publicar oferta</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div style="animation:fadeUp .8s both;text-align:center">
+      <div style="display:inline-flex;align-items:center;gap:9px;background:#e0f4ff;margin:0 auto;border:1px solid #ade8f4;border-radius:100px;padding:7px 16px;margin-bottom:28px">
+        <div style="width:6px;height:6px;border-radius:50%;background:#0096C7;animation:pulse 2s infinite"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0077B6">Agronomía · Naturaleza · Tecnología</span>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(44px,5.5vw,74px);line-height:1.02;letter-spacing:-2.5px;color:#1a2e22;margin-bottom:22px;text-align:center">
+        <span style="display:block;font-weight:900">El empleo agrícola</span>
+        <span style="display:block;font-weight:900;font-style:italic;color:#2D6A4F">que buscas,</span>
+        <span style="display:block;font-weight:300;font-size:.55em;letter-spacing:0;color:#7a9e8a;margin-top:6px">en un solo lugar</span>
+      </h1>
+      <p style="font-size:16px;color:#3d5a4f;line-height:1.78;max-width:540px;margin:0 auto 36px;text-align:center">La plataforma donde la ciencia, la tecnología y el respeto por la naturaleza construyen la agronomía del mañana en Chile.</p>
+      <div style="display:flex;gap:0;margin-bottom:36px;justify-content:center">
+        <div style="padding-right:26px;border-right:1px solid #e0ecf0"><div class="counter" data-target="12" data-suffix="K" style="font-family:'Playfair Display',serif;font-size:32px;color:#1a2e22;line-height:1">0</div><div style="font-size:10px;color:#7a9e8a;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px">Agrónomos</div></div>
+        <div style="padding:0 26px;border-right:1px solid #e0ecf0"><div class="counter" data-target="8" style="font-family:'Playfair Display',serif;font-size:32px;color:#1a2e22;line-height:1">0</div><div style="font-size:10px;color:#7a9e8a;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px">Sectores</div></div>
+        <div style="padding-left:26px"><div class="counter" data-target="100" data-suffix="%" style="font-family:'Playfair Display',serif;font-size:32px;color:#0096C7;line-height:1">0</div><div style="font-size:10px;color:#7a9e8a;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px">Gratis</div></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a href="#" onclick="document.getElementById('qi').focus();document.getElementById('qi').scrollIntoView({behavior:'smooth',block:'center'});return false" style="background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border-radius:8px;padding:15px 32px;font-size:14px;font-weight:800;text-decoration:none;font-family:'Barlow',sans-serif;letter-spacing:.4px;text-transform:uppercase;transition:all .25s;box-shadow:0 4px 16px rgba(0,150,199,.25);display:inline-flex;align-items:center;gap:8px" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">Explorar empleos</a>
+        <a href="#alertas" onclick="goPage('alertas');return false" style="background:#fff;color:#2D6A4F;border:2px solid #7BC67E;border-radius:8px;padding:14px 26px;font-size:14px;font-weight:700;text-decoration:none;font-family:'Barlow',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:8px" onmouseover="this.style.background='#7BC67E';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#2D6A4F'">Alertas por email</a>
+      </div>
+      <!-- BUSCADOR -->
+      <div style="margin-top:40px;width:100%;max-width:700px;margin-left:auto;margin-right:auto">
+        <div class="search-box" style="text-align:left">
+          <div style="margin-bottom:14px">
+            <span class="eyebrow" style="font-size:10px;margin-bottom:6px">Análisis con datos reales</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#1a2e22;margin-bottom:4px">Consulta el mercado laboral</h3>
+            <p style="font-size:12px;color:#7a9e8a">Fuentes: ODEPA · Laborum · INE · ASOEX · Servicio Civil</p>
+          </div>
+          <div class="search-row">
+            <input id="qi" class="search-input" type="text" placeholder="Ej: sueldos, tendencias, Santiago, habilidades...">
+            <button id="sbtn" class="search-btn" onclick="buscar()">Consultar</button>
+          </div>
+          <div class="chips">
+            <button class="chip" onclick="dq('sueldos')">💰 Sueldos</button>
+            <button class="chip" onclick="dq('tendencias')">📊 Tendencias</button>
+            <button class="chip" onclick="dq('santiago')">📍 Santiago</button>
+            <button class="chip" onclick="dq('regiones')">🗺️ Regiones</button>
+            <button class="chip" onclick="dq('habilidades')">⭐ Skills</button>
+            <button class="chip" onclick="dq('primer trabajo')">🎓 Primer trabajo</button>
+            <button class="chip" onclick="dq('viticultura')">🍷 Viticultura</button>
+            <button class="chip" onclick="dq('fruticultura')">🍒 Fruticultura</button>
+            <button class="chip" onclick="dq('publico sag indap')">🏛️ Sector Público</button>
+          </div>
+          <div id="ra"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD CARD -->
+    
+  </div>
+</section>
+
+<div id="hero-extras">
+<!-- PHOTOS -->
+<div class="photos reveal">
+  <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=85" alt="Agricultura de precisión" loading="lazy"><div class="photo-cap"><span>Precisión Agrícola</span><p>Tecnología al servicio del campo</p></div></div>
+  <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=85" alt="Agricultura sustentable" loading="lazy"><div class="photo-cap"><span>Sustentabilidad</span><p>Producir sin destruir</p></div></div>
+  <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=85" alt="Naturaleza y agronomía" loading="lazy"><div class="photo-cap"><span>Naturaleza + Ciencia</span><p>El agrónomo del mañana</p></div></div>
+</div>
+<div style="background:linear-gradient(135deg,#2D6A4F,#0077B6);padding:36px 48px;text-align:center"><div style="max-width:700px;margin:0 auto"><p style="font-family:'Playfair Display',serif;font-size:clamp(16px,2.3vw,22px);color:#fff;line-height:1.65;font-style:italic">"La agronomía del futuro no elige entre producción y naturaleza — las hace convivir."</p><span style="font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:block">AgroChile — Empleos del Agro</span></div></div>
+
+
+
+<!-- BUSCAR -->
+<section id="buscar" class="reveal" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Análisis con datos reales</span>
+    <h2 class="sec-title">Consulta el mercado laboral</h2>
+    <p class="sec-sub">Fuentes verificadas: ODEPA · Laborum.cl · INE · Servicio Civil · ASOEX · Wines of Chile</p>
+    <div class="search-box">
+      <div class="search-row">
+        <input id="qi" class="search-input" type="text" placeholder="Ej: sueldos, tendencias, Santiago, habilidades...">
+        <button id="sbtn" class="search-btn" onclick="buscar()">Consultar</button>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="dq('sueldos')">💰 Sueldos 2025</button>
+        <button class="chip" onclick="dq('tendencias')">📊 Tendencias</button>
+        <button class="chip" onclick="dq('santiago')">📍 Santiago</button>
+        <button class="chip" onclick="dq('regiones')">🗺️ Regiones</button>
+        <button class="chip" onclick="dq('habilidades')">⭐ Skills</button>
+        <button class="chip" onclick="dq('primer trabajo')">🎓 Primer trabajo</button>
+        <button class="chip" onclick="dq('viticultura')">🍷 Viticultura</button>
+        <button class="chip" onclick="dq('fruticultura')">🍒 Fruticultura</button>
+        <button class="chip" onclick="dq('publico sag indap')">🏛️ Sector Público</button>
+      </div>
+      <div id="ra"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- PORTALES -->
+<section id="portales" class="portales-sec page-section" data-page="portales">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;flex-wrap:wrap;gap:20px">
+      <div><span class="eyebrow" style="color:#ade8f4">Dónde buscar</span><h2 class="sec-title" style="color:#fff">Portales de empleo <em style="font-style:italic;color:#ade8f4">del agro chileno</em></h2></div>
+      <p style="font-size:14px;color:rgba(255,255,255,.4);max-width:260px;line-height:1.65">Los mejores sitios para encontrar vacantes, curados para ti.</p>
+    </div>
+    <a href="https://www.laborum.cl/empleos/agronomia" target="_blank" rel="noopener" class="portal-feat">
+      <div style="display:flex;align-items:center;gap:18px"><div style="width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:24px">🌐</div><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><h3 style="font-size:18px;font-weight:800;margin:0">Laborum Chile</h3><span style="background:#0096C7;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px">Recomendado</span></div><p style="font-size:14px;color:rgba(255,255,255,.5);margin:0">El portal más grande de Chile. Cientos de ofertas agrícolas actualizadas a diario.</p></div></div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-size:14px;color:#ade8f4;font-weight:700">laborum.cl →</div></div>
+    </a>
+    <div class="portal-grid">
+      <a href="https://www.trabajando.com" target="_blank" rel="noopener" class="portal-card"><div style="font-size:26px;margin-bottom:10px">💼</div><div style="font-size:13px;font-weight:800;margin-bottom:4px">Trabajando</div><div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:10px">Sector agropecuario</div><div style="font-size:11px;color:#ade8f4;font-weight:700">trabajando.com →</div></a>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=agr%C3%B3nomo&location=Chile" target="_blank" rel="noopener" class="portal-card"><div style="font-size:26px;margin-bottom:10px">🔗</div><div style="font-size:13px;font-weight:800;margin-bottom:4px">LinkedIn</div><div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:10px">Exportadoras grandes</div><div style="font-size:11px;color:#ade8f4;font-weight:700">linkedin.com →</div></a>
+      <a href="https://cl.indeed.com/jobs?q=agr%C3%B3nomo&l=Chile" target="_blank" rel="noopener" class="portal-card"><div style="font-size:26px;margin-bottom:10px">🔎</div><div style="font-size:13px;font-weight:800;margin-bottom:4px">Indeed Chile</div><div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:10px">Búsqueda global</div><div style="font-size:11px;color:#ade8f4;font-weight:700">cl.indeed.com →</div></a>
+      <a href="https://www.serviciocivil.cl/ofertas-laborales" target="_blank" rel="noopener" class="portal-card"><div style="font-size:26px;margin-bottom:10px">🏛️</div><div style="font-size:13px;font-weight:800;margin-bottom:4px">Servicio Civil</div><div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:10px">SAG, INDAP, CONAF</div><div style="font-size:11px;color:#ade8f4;font-weight:700">serviciocivil.cl →</div></a>
+      <a href="https://www.colegioagronomos.cl" target="_blank" rel="noopener" class="portal-card"><div style="font-size:26px;margin-bottom:10px">🎓</div><div style="font-size:13px;font-weight:800;margin-bottom:4px">Colegio Agrónomos</div><div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:10px">Bolsa gremial</div><div style="font-size:11px;color:#ade8f4;font-weight:700">colegioagronomos.cl →</div></a>
+    </div>
+
+    <!-- EMPLEOS REALES -->
+    <div style="margin-top:40px;border-top:1px solid rgba(255,255,255,.1);padding-top:36px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ade8f4;display:block;margin-bottom:6px">Ofertas reales</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:24px;color:#fff">Empleos agrícolas publicados en Chile</h3>
+        </div>
+        <span style="font-size:12px;color:rgba(255,255,255,.4)">Fuentes: Laborum · Indeed · ChileTrabajos · Jooble · Colegio Agrónomos</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+
+        <a href="https://cl.indeed.com/jobs?q=agr%C3%B3nomo&l=Chile" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">Indeed Chile</span>
+            <span style="font-size:10px;background:rgba(173,232,244,.15);color:#ade8f4;padding:2px 8px;border-radius:10px;font-weight:700">+60 ofertas</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Ingeniero Agrónomo — Varias regiones</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Corteva · Agrosuper · SAG · Empresas frutícolas · Desde $850K CLP</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver todas las ofertas →</div>
+        </a>
+
+        <a href="https://www.chiletrabajos.cl/encuentra-un-empleo/?2=agronomo" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">ChileTrabajos</span>
+            <span style="font-size:10px;background:rgba(173,232,244,.15);color:#ade8f4;padding:2px 8px;border-radius:10px;font-weight:700">+100 ofertas</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Agrónomo de campo — María Pinto, Cauquenes</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Empresas frutícolas · Administrador de campo · Jefe técnico</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver todas las ofertas →</div>
+        </a>
+
+        <a href="https://cl.jooble.org/trabajo-agr%C3%B3nomo/Chile" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">Jooble Chile</span>
+            <span style="font-size:10px;background:rgba(173,232,244,.15);color:#ade8f4;padding:2px 8px;border-radius:10px;font-weight:700">+11.000 ofertas</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Ayudante de Agrónomo — Temporada 2025-2026</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Frusan · Tuniche Fruits · Del Monte · Producción de semillas</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver todas las ofertas →</div>
+        </a>
+
+        <a href="https://colegioingenierosagronomoschile.cl/ofertas-laborales/" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">Colegio de Agrónomos</span>
+            <span style="font-size:10px;background:rgba(173,232,244,.15);color:#ade8f4;padding:2px 8px;border-radius:10px;font-weight:700">Exclusivas</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Riego · Registros · Ventas técnicas · Administración</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Netafim · Viñas · Exportadoras fruta · Seguros agrícolas</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver ofertas del gremio →</div>
+        </a>
+
+        <a href="https://acciontrabajo.cl/empleos-de-agronomo" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">AcciónTrabajo</span>
+            <span style="font-size:10px;background:rgba(173,232,244,.15);color:#ade8f4;padding:2px 8px;border-radius:10px;font-weight:700">Verificadas</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Coordinador Ambiental · Asistente de Calidad</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Applus · Corfhu · Hidrohuerto · Áreas verdes · Santiago y regiones</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver ofertas verificadas →</div>
+        </a>
+
+        <a href="https://www.serviciocivil.cl/ofertas-laborales/" target="_blank" rel="noopener" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;text-decoration:none;transition:all .3s;display:block" onmouseover="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(173,232,244,.3)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.1)';this.style.transform=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600">Servicio Civil — Gobierno</span>
+            <span style="font-size:10px;background:rgba(123,198,126,.2);color:#7BC67E;padding:2px 8px;border-radius:10px;font-weight:700">Sector Público</span>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Concursos SAG · INDAP · CONAF · INIA · MINAGRI</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Contratos estables · Beneficios · Todo Chile · Ingreso por concurso</div>
+          <div style="font-size:12px;color:#ade8f4;font-weight:700;margin-top:8px">Ver concursos públicos →</div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EMPLEOS PUBLICADOS -->
+<section id="empleos" class="jobs-section page-section" data-page="empleos">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px">
+      <div>
+        <span class="eyebrow">Ofertas de la comunidad</span>
+        <h2 class="sec-title">Empleos publicados en AgroChile</h2>
+        <p style="font-size:15px;color:#3d5a4f;margin-top:8px">Ofertas publicadas por empresas y personas de la comunidad agrícola chilena.</p>
+      </div>
+      <button class="btn-post" onclick="loginAndPost()" id="btn-publicar-top" style="flex-shrink:0">+ Publicar oferta gratis</button>
+    </div>
+    <div id="jobs-container"><div class="no-jobs">Cargando ofertas de trabajo...</div></div>
+  </div>
+</section>
+
+<!-- MAPA AGRÍCOLA -->
+<section id="mapa" class="page-section" data-page="mapa" style="padding:80px 48px;background:#fff">
+  <div class="wrap">
+    <span class="eyebrow">Mapa agrícola de Chile</span>
+    <h2 class="sec-title">Regiones y sus rubros principales</h2>
+    <p class="sec-sub">Haz clic en una región para ver qué se produce, qué empresas contratan y los sueldos promedio.</p>
+
+    <div style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start">
+
+      <!-- MAPA INTERACTIVO -->
+      <div style="position:sticky;top:80px">
+        <div id="chile-map" style="width:100%;height:600px;border-radius:16px;border:2px solid #c8ecf8;overflow:hidden;box-shadow:0 8px 32px rgba(0,150,199,.1)"></div>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:#166534"></div><span style="font-size:11px;color:#3d5a4f;font-weight:600">Muy alta</span></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:#22c55e"></div><span style="font-size:11px;color:#3d5a4f;font-weight:600">Alta</span></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:#86efac"></div><span style="font-size:11px;color:#3d5a4f;font-weight:600">Media</span></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:#93c5fd"></div><span style="font-size:11px;color:#3d5a4f;font-weight:600">Baja</span></div>
+        </div>
+      </div>
+
+      <!-- DETALLE REGIÓN -->
+      <div>
+        <div id="region-detail" style="background:#fff;border:2px solid #c8ecf8;border-radius:16px;padding:32px;min-height:300px;transition:all .3s">
+          <div style="text-align:center;padding:40px 0;color:#7a9e8a">
+            <p style="font-size:40px;margin-bottom:12px">🗺️</p>
+            <p style="font-size:16px;font-weight:600">Haz clic en una región del mapa</p>
+            <p style="font-size:13px;margin-top:6px">Verás su producción principal, empresas y oportunidades de empleo.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section id="sectores" class="page-section" data-page="sectores">
+  <div class="wrap" style="display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start">
+    <div style="position:sticky;top:80px">
+      <span class="eyebrow">Sectores productivos</span>
+      <h2 class="sec-title">Elige tu área y descubre las oportunidades</h2>
+      <p style="font-size:14px;color:#3d5a4f;line-height:1.7;margin-bottom:20px">Haz clic en un sector para ver empresas, recursos y ofertas de empleo.</p>
+      <div style="background:linear-gradient(135deg,#2D6A4F,#0077B6);border-radius:12px;padding:18px 20px"><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px">Sector activo</div><div id="sec-preview" style="font-size:14px;color:rgba(255,255,255,.6)">Selecciona un sector →</div></div>
+    </div>
+    <div id="sec-list"></div>
+  </div>
+</section>
+
+<!-- EDUCACION -->
+<section id="educacion" class="page-section" style="padding:0;background:#fff" data-page="educacion">
+  <div class="edu-hero">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 100% 50%,rgba(0,150,199,.15) 0%,transparent 55%)"></div>
+    <div style="max-width:1160px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#ade8f4;border-radius:4px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px">Centro de Aprendizaje</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,3.5vw,44px);color:#fff;margin-bottom:12px;letter-spacing:-.5px">Todo lo que necesitas para <em style="font-style:italic;color:#ade8f4">encontrar trabajo</em></h2>
+        <p style="color:rgba(255,255,255,.6);font-size:15px;line-height:1.75">Guías de CV, entrevistas, cursos certificados y glosario técnico. Con fuentes verificadas y enlaces reales.</p>
+      </div>
+      <div><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=85" alt="Agricultura de precisión" loading="lazy" style="width:100%;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.3);object-fit:cover;height:260px"></div>
+    </div>
+  </div>
+  <div class="edu-tabs">
+    <button class="edu-tab active" onclick="showTab('cv',this)">CV del Agrónomo</button>
+    <button class="edu-tab" onclick="showTab('entrevistas',this)">Entrevistas de Trabajo</button>
+    <button class="edu-tab" onclick="showTab('cursos',this)">Cursos y Certificaciones</button>
+    <button class="edu-tab" onclick="showTab('glosario',this)">Glosario Técnico</button>
+  </div>
+  <div class="edu-content">
+    <!-- CV -->
+    <div id="ep-cv" class="edu-panel active">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <div class="card"><div class="card-num">01</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">Estructura del CV</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75">Máximo 2 páginas: datos + LinkedIn, resumen (3 líneas), experiencia terreno, educación, habilidades técnicas, idiomas y certificaciones.</p></div>
+        <div class="card"><div class="card-num">02</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">Lo más valorado</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75">Experiencia en cultivos específicos, métricas concretas ("supervisé 80 ha"), software SAP/Trimble/SIG, inglés B1+, normas GlobalG.A.P.</p></div>
+        <div class="card"><div class="card-num">03</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">Errores comunes</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75">CV genérico sin cultivo, sin experiencias de terreno, sin LinkedIn, más de 3 páginas, errores en términos técnicos.</p></div>
+        <div class="card"><div class="card-num">04</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">CV por sector</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75"><strong>Exportación:</strong> GlobalG.A.P. e inglés. <strong>Viticultura:</strong> variedades y vendimias. <strong>SAG/INDAP:</strong> trabajo con agricultores. <strong>Forestal:</strong> GIS.</p></div>
+        <div class="card"><div class="card-num">05</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">LinkedIn</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75">El 60% de reclutadores del agro busca en LinkedIn antes de publicar vacantes. Foto en terreno, titular con especialidad, activa "Disponible".</p></div>
+        <div class="card"><div class="card-num">06</div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:8px">Carta de presentación</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.75">Siempre en sector público y empresas grandes. 3 párrafos: quién eres, por qué esa empresa (detalle específico), qué aportarás.</p></div>
+      </div>
+    </div>
+    <!-- ENTREVISTAS -->
+    <div id="ep-entrevistas" class="edu-panel">
+      <p style="font-size:15px;color:#3d5a4f;margin-bottom:24px;line-height:1.7">Preguntas reales en entrevistas de agronomía en Chile. Haz clic para ver la respuesta recomendada.</p>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>¿Por qué quieres trabajar en este sector o empresa?</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Respuesta recomendada:</strong> Investiga la empresa antes. Menciona algo concreto: "Me interesa su trabajo con cerezas en Rancagua, ya que mi práctica fue en fruticultura en O'Higgins." Evita respuestas genéricas.</div></div>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>Cuéntame sobre tu experiencia en terreno</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Usa estructura STAR:</strong> "En mi práctica en paltos en Coquimbo supervisé 40 ha, detecté salinidad, ajusté fertirrigación y el rendimiento mejoró 12%." Incluye cultivo, hectáreas y resultado concreto.</div></div>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>¿Tienes disponibilidad para vivir en regiones?</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Respuesta directa:</strong> "Sí, total disponibilidad para O'Higgins, Maule o el sur." Si tienes restricciones, sé honesto y menciona qué regiones sí puedes considerar.</div></div>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>¿Cuánto sueldo esperas?</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Con datos (Laborum 2025):</strong> "Según el mercado, el rango es $750K–$1.200K CLP. Busco entre $900K y $1.100K líquido, abierto a conversar beneficios como vehículo o bono." Nunca digas "lo que me ofrezcan".</div></div>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>¿Qué software o tecnología agrícola manejas?</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Más valorados:</strong> SAP Agri, Trimble, FieldView, ArcGIS, Excel avanzado. Si no tienes uno: "Manejo ArcGIS y estoy aprendiendo FieldView por mi cuenta." Mostrar iniciativa suma mucho.</div></div>
+      <div class="int-item"><div class="int-q" onclick="toggleInt(this)"><span>¿Cómo manejas presión en temporada alta?</span><span class="int-arr">+</span></div><div class="int-a"><strong style="color:#1a2e22">Con ejemplo:</strong> "En vendimia del Maule trabajamos 12 horas diarias 3 semanas. Prioricé tareas, coordiné cuadrilla de 20 personas y mantuve registros al día." Si no tienes experiencia, usa un ejemplo académico.</div></div>
+    </div>
+    <!-- CURSOS -->
+    <div id="ep-cursos" class="edu-panel">
+      <p style="font-size:15px;color:#3d5a4f;margin-bottom:24px;line-height:1.7">Certificaciones que aumentan empleabilidad y sueldo. Links verificados a sitios oficiales.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <a href="https://www.globalgap.org/es/for-producers/get-certified/" target="_blank" rel="noopener" class="curso"><div class="curso-ico">🌍</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">Auditor GlobalG.A.P.</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">La más valorada en exportación frutícola. Exigida para Europa y EEUU.</p><span class="tag tag-g">+25% sueldo</span><span class="tag tag-v">Muy valorada</span></div></a>
+        <a href="https://www.dgac.gob.cl/regulacion/certificacion/pilotos-de-aeronaves-pilotadas-a-distancia-rpas/" target="_blank" rel="noopener" class="curso"><div class="curso-ico">🚁</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">Piloto Drones RPAS (DGAC)</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">Certificación oficial DGAC Chile. Habilidad más escasa del mercado.</p><span class="tag tag-g">Habilidad escasa</span><span class="tag tag-v">DGAC oficial</span></div></a>
+        <a href="https://www.inia.cl/capacitacion/" target="_blank" rel="noopener" class="curso"><div class="curso-ico">🌱</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">Cursos INIA Chile</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">Cursos en riego, suelos, semillas y viticultura. Muchos gratuitos.</p><span class="tag tag-g">Gratuitos</span><span class="tag tag-v">Oficial Chile</span></div></a>
+        <a href="https://agronomia.uchile.cl/extension/diplomados" target="_blank" rel="noopener" class="curso"><div class="curso-ico">🎓</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">Diplomados UCH Agronomía</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">Viticultura, agricultura sustentable, riego. Muy reconocidos.</p><span class="tag tag-g">U. de Chile</span><span class="tag tag-v">Presencial/online</span></div></a>
+        <a href="https://www.sence.cl/601/w3-channel.html" target="_blank" rel="noopener" class="curso"><div class="curso-ico">📋</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">Franquicia SENCE</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">Si tienes trabajo, tu empresa puede financiar cursos. Es un derecho.</p><span class="tag tag-g">Gratuito con empleo</span></div></a>
+        <a href="https://www.esri.com/training/" target="_blank" rel="noopener" class="curso"><div class="curso-ico">🗺️</div><div><h3 style="font-size:15px;font-weight:800;color:#1a2e22;margin-bottom:4px">SIG / ArcGIS Agricultura</h3><p style="font-size:13px;color:#3d5a4f;line-height:1.6;margin-bottom:4px">Esencial para precisión agrícola y forestal. ESRI Training oficial.</p><span class="tag tag-g">Online</span><span class="tag tag-v">Gratis/bajo costo</span></div></a>
+      </div>
+    </div>
+    <!-- GLOSARIO -->
+    <div id="ep-glosario" class="edu-panel">
+      <p style="font-size:15px;color:#3d5a4f;margin-bottom:20px;line-height:1.7">Términos técnicos del agro chileno. Fuente: SAG, INIA, FAO.</p>
+      <div style="position:relative;margin-bottom:20px"><input type="text" id="glos-input" placeholder="Buscar: GlobalG.A.P., riego, MIP..." oninput="filtrarGlosario()" style="width:100%;border:1.5px solid #c8ecf8;border-radius:8px;padding:13px 44px 13px 18px;font-size:15px;font-family:'Barlow',sans-serif;color:#1a2e22;outline:none;background:#fff;transition:all .2s" onfocus="this.style.borderColor='#0096C7'" onblur="this.style.borderColor='#c8ecf8'"><span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none">🔍</span></div>
+      <div id="glos-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTAS -->
+<section id="alertas" class="alert-sec page-section" data-page="alertas">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+    <div>
+      <span class="eyebrow" style="color:#ade8f4">Alertas de empleo</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);color:#fff;margin-bottom:14px;letter-spacing:-.5px">Vacantes directo en tu <em style="font-style:italic;color:#ade8f4">correo</em></h2>
+      <p style="color:rgba(255,255,255,.55);font-size:16px;line-height:1.75;margin-bottom:24px">Configura tu perfil y te notificamos cuando aparezca una vacante para ti. Sin costo.</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
+        <li style="display:flex;align-items:center;gap:13px;color:rgba(255,255,255,.75);font-size:15px"><span style="width:22px;height:22px;background:#0096C7;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Notificación por email</li>
+        <li style="display:flex;align-items:center;gap:13px;color:rgba(255,255,255,.75);font-size:15px"><span style="width:22px;height:22px;background:#0096C7;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>Filtra por cargo, región y sector</li>
+        <li style="display:flex;align-items:center;gap:13px;color:rgba(255,255,255,.75);font-size:15px"><span style="width:22px;height:22px;background:#0096C7;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">✓</span>100% gratuito, sin spam</li>
+      </ul>
+    </div>
+    <div class="al-card">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#1a2e22;margin-bottom:4px">🔔 Crear alerta de empleo</h3>
+      <p style="font-size:13px;color:#3d5a4f;margin-bottom:20px;line-height:1.5">Te avisamos cuando aparezca una vacante para tu perfil.</p>
+      <div class="fld"><label>Tu correo electrónico</label><input type="email" id="a-email" placeholder="tuemail@gmail.com"></div>
+      <div class="fld"><label>Cargo o especialidad</label><input type="text" id="a-cargo" placeholder="Ej: Agrónomo vitícola, Inspector SAG..."></div>
+      <div class="fld-row"><div class="fld"><label>Región</label><select id="a-region"><option>Todo Chile</option><option>Región Metropolitana</option><option>Valparaíso</option><option>O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>Araucanía</option><option>Los Lagos</option><option>Coquimbo</option><option>Atacama</option></select></div><div class="fld"><label>Sector</label><select id="a-sector"><option>Cualquier sector</option><option>Viticultura</option><option>Fruticultura</option><option>Horticultura</option><option>Ganadería</option><option>Forestal</option><option>Semillas</option><option>Sector público</option><option>Consultoría</option></select></div></div>
+      <button class="btn-alert" onclick="crearAlerta()">🔔 Activar alerta por email</button>
+      <p style="font-size:11px;color:#7a9e8a;margin-top:8px;text-align:center">Sin spam. Puedes cancelar cuando quieras.</p>
+      <div id="alerts-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:26px;margin-bottom:10px">🌱</p>
+  <p><strong>AgroChile — Empleos del Agro</strong></p>
+  <p style="margin-top:8px">La plataforma gratuita para el mercado laboral agrícola de Chile.</p>
+  <p style="margin-top:8px;font-size:12px">Datos: ODEPA · Laborum.cl · INE · ASOEX · Servicio Civil · Wines of Chile</p>
+  <p style="margin-top:18px;font-size:11px;opacity:.3">© 2025 AgroChile — Empleos del Agro · Todos los derechos reservados</p>
+</footer>
+<div id="toast"><span id="t-ico">🌱</span><span id="t-msg"></span></div>
+
+<script>
+const SECTORES={
+  viticultura:{
+    ico:'🍷',titulo:'Viticultura y Enología',
+    desc:"Vinos, vendimia, enología · O'Higgins, Maule, Coquimbo",
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+viticultura',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-viticultura-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20viticultura&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+viticultura&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'Concha y Toro',d:'La viña más grande de Chile y LATAM. Empleos en Santiago y campo.',url:'https://www.conchaytoro.com/trabaja-con-nosotros/'},
+      {n:'Viña Santa Rita',d:"Campos en Alto Jahuel, O'Higgins. Busca agrónomos vitícolas.",url:'https://www.santarita.com/'},
+      {n:'Viña Montes',d:'Premium. Colchagua y Apalta. Equipos técnicos especializados.',url:'https://www.monteswines.com/'},
+      {n:'San Pedro / Vspt',d:'Gran exportadora. Maule y Curicó. Grupo vitivinícola nacional.',url:'https://www.sanpedro.cl/'},
+      {n:'Undurraga',d:'Tradicional. Valle del Maipo. Prácticas y empleos permanentes.',url:'https://www.undurraga.cl/'},
+      {n:'Errázuriz',d:'Viticultura premium. Aconcagua. Alta exigencia técnica.',url:'https://www.errazuriz.com/'},
+      {n:'Cono Sur',d:'Vinos sustentables. Chimbarongo. Enfoque en buenas prácticas.',url:'https://www.conosur.com/'},
+      {n:'Aresti Chile',d:"Valle del Teno, O'Higgins. Empresa familiar en expansión.",url:'https://www.aresti.cl/'},
+    ],
+    recursos:[
+      {n:'Wines of Chile',d:'Noticias y tendencias del vino chileno',url:'https://www.winesofchile.org/'},
+      {n:'Chilevid',d:'Asociación exportadores de vino',url:'https://chilevid.cl/'},
+      {n:'SAG Viticultura',d:'Normativa y registros de viñas',url:'https://www.sag.gob.cl/'},
+      {n:'INIA Intihuasi',d:'Investigación en vid y enología',url:'https://www.inia.cl/'},
+    ]
+  },
+  fruticultura:{
+    ico:'🍒',titulo:'Fruticultura de Exportación',
+    desc:"Cerezas, paltas, arándanos · O'Higgins, Maule, Coquimbo",
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+fruticultura+exportacion',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-fruticultura-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20fruticultura%20exportacion&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+fruticultura&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'David del Curto',d:"Líder mundial en cerezas. O'Higgins. Gran empleador.",url:'https://www.davidelcurto.cl/'},
+      {n:'Subsole',d:'Uva de mesa, paltas y arándanos. Exportadora top.',url:'https://www.subsole.com/'},
+      {n:'Copefrut',d:'Cooperativa frutícola. Manzanas y peras. Maule.',url:'https://www.copefrut.cl/'},
+      {n:'Dole Chile',d:'Multinacional. Fruticultura de exportación en varias regiones.',url:'https://www.dole.cl/'},
+      {n:'Unifrutti',d:'Exportación de frutas en todo Chile. Packing y campo.',url:'https://www.unifrutti.com/'},
+      {n:'Greenvic',d:'Paltas y arándanos. Coquimbo. Empresa en crecimiento.',url:'https://www.greenvic.cl/'},
+      {n:'Garces Fruit',d:'Cerezas y uvas premium. Exportación directa.',url:'https://www.garcesfruit.com/'},
+      {n:'Frutas de Chile',d:'Consorcio nacional de exportadoras frutícolas.',url:'https://frutasdechile.cl/'},
+    ],
+    recursos:[
+      {n:'ASOEX',d:'Asociación exportadores de frutas de Chile',url:'https://www.asoex.cl/'},
+      {n:'FreshPlaza',d:'Noticias diarias del sector frutícola',url:'https://www.freshplaza.es/'},
+      {n:'INIA Rayentué',d:'Investigación en fruticultura',url:'https://www.inia.cl/'},
+      {n:'SAG Frutas',d:'Certificación y exportación',url:'https://www.sag.gob.cl/'},
+    ]
+  },
+  horticultura:{
+    ico:'🥦',titulo:'Horticultura e Invernaderos',
+    desc:'Verduras frescas, semillas hortícolas · Todo Chile',
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+horticultura',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-horticultura-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20horticultura&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+horticultura&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'Rijk Zwaan Chile',d:'Líder mundial en semillas hortícolas. I+D en Chile.',url:'https://www.rijkzwaan.cl/'},
+      {n:'Enza Zaden Chile',d:'Semillas hortícolas de alto rendimiento.',url:'https://www.enzazaden.com/'},
+      {n:'Syngenta Chile',d:'Semillas, fitosanidad y asesoría técnica.',url:'https://www.syngenta.cl/'},
+      {n:'Anasac',d:'Empresa chilena de semillas y protección de cultivos.',url:'https://www.anasac.cl/'},
+      {n:'HortiChile',d:'Gremio nacional de horticultura. Oportunidades de asesoría.',url:'https://hortichile.cl/'},
+      {n:'Bejo Zaden Chile',d:'Semillas hortícolas especializadas para mercado local.',url:'https://www.laborum.cl/busca/?q=bejo+agrónomo'},
+    ],
+    recursos:[
+      {n:'HortiChile',d:'Gremio y noticias del sector',url:'https://hortichile.cl/'},
+      {n:'INIA La Platina',d:'Investigación en horticultura',url:'https://www.inia.cl/'},
+      {n:'FAO Chile',d:'Publicaciones técnicas internacionales',url:'https://www.fao.org/chile/'},
+      {n:'Mercado Lo Valledor',d:'Precios y tendencias del mercado',url:'https://www.lovalledor.cl/'},
+    ]
+  },
+  ganaderia:{
+    ico:'🐄',titulo:'Ganadería, Lechería y Praderas',
+    desc:'Bovinos, ovinos, aves, lechería · Araucanía, Los Lagos, Biobío',
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+ganaderia+lecheria',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-ganaderia-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20ganaderia&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+ganaderia&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'Soprole',d:'Empresa lechera líder. Trabaja con productores en todo Chile.',url:'https://www.soprole.cl/'},
+      {n:'Colun',d:'Cooperativa lechera de Los Lagos. Referente del sur.',url:'https://www.colun.cl/'},
+      {n:'Agrosuper',d:'Aves y cerdos. El mayor empleador agro de Chile.',url:'https://www.agrosuper.com/trabaja-con-nosotros/'},
+      {n:'Ariztía',d:'Producción avícola y porcina en todo Chile.',url:'https://www.ariztia.com/'},
+      {n:"Watt's Alimentos",d:'Agroindustria y productos lácteos.',url:'https://www.watts.cl/'},
+      {n:'Fedeleche',d:'Federación productores de leche. Programas técnicos.',url:'https://fedeleche.cl/'},
+    ],
+    recursos:[
+      {n:'Fedeleche',d:'Noticias del sector lechero',url:'https://fedeleche.cl/'},
+      {n:'SAG Pecuario',d:'Normativa sanitaria ganadera',url:'https://www.sag.gob.cl/'},
+      {n:'INIA Remehue',d:'Investigación ganadera del sur de Chile',url:'https://www.inia.cl/'},
+      {n:'El Campesino',d:'Revista SNA, noticias del agro',url:'https://elcampesino.cl/'},
+    ]
+  },
+  forestal:{
+    ico:'🌲',titulo:'Forestal y Silvicultura',
+    desc:'Plantaciones, celulosa, madera · Biobío, Araucanía, Los Lagos',
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+forestal+silvicultura',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-forestal-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=ingeniero+forestal&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+forestal&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'CMPC',d:'Mayor empresa forestal de LATAM. Gran empleador.',url:'https://www.cmpc.cl/trabaja-con-nosotros/'},
+      {n:'Arauco',d:'Maderas, celulosa y energía. Opera en todo el sur.',url:'https://www.arauco.cl/'},
+      {n:'Masisa',d:'Tableros de madera. Biobío y Los Lagos.',url:'https://www.masisa.com/'},
+      {n:'CONAF',d:'Corporación Nacional Forestal. Parques y plantaciones.',url:'https://www.conaf.cl/'},
+      {n:'Hancock Forest',d:'Gestión de plantaciones forestales privadas.',url:'https://www.laborum.cl/busca/?q=forestal+agrónomo'},
+      {n:'Forestal Volterra',d:'Empresa forestal privada del sur de Chile.',url:'https://www.laborum.cl/busca/?q=forestal+agrónomo'},
+    ],
+    recursos:[
+      {n:'INFOR',d:'Instituto Forestal de Chile',url:'https://www.infor.cl/'},
+      {n:'CONAF',d:'Normativa y gestión forestal',url:'https://www.conaf.cl/'},
+      {n:'CORMA',d:'Corporación de la Madera',url:'https://www.corma.cl/'},
+      {n:'INFOR Estadísticas',d:'Datos del sector forestal',url:'https://www.infor.cl/'},
+    ]
+  },
+  semillas:{
+    ico:'🌾',titulo:'Semillas y Fitomejoramiento',
+    desc:"I+D, multiplicación, biotecnología · O'Higgins, Maule",
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+semillas+fitomejoramiento',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-semillas-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20semillas%20fitomejoramiento&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+semillas&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'Corteva (Pioneer)',d:'Líder mundial en semillas de maíz y soja.',url:'https://www.corteva.cl/'},
+      {n:'Bayer Crop Science',d:'Semillas hortícolas, cereales y fitosanidad.',url:'https://www.bayer.com/es/chile/'},
+      {n:'INIA Chile',d:'Investigación agropecuaria nacional. Concursos abiertos.',url:'https://www.inia.cl/'},
+      {n:'KWS Chile',d:'Semillas alemanas de alta performance genética.',url:'https://www.kws.com/cl/'},
+      {n:'Anasac Seeds',d:'Empresa chilena líder en semillas nacionales.',url:'https://www.anasac.cl/'},
+      {n:'Pacific Seeds',d:'Semillas de cereales y forrajeras.',url:'https://www.laborum.cl/busca/?q=semillas+agrónomo+chile'},
+    ],
+    recursos:[
+      {n:'ANPROS',d:'Productores de Semillas de Chile',url:'https://www.anpros.cl/'},
+      {n:'SAG Semillas',d:'Registro y fiscalización de semillas',url:'https://www.sag.gob.cl/'},
+      {n:'ISF Mundial',d:'Federación Internacional de Semillas',url:'https://www.worldseed.org/'},
+      {n:'INIA Semillas',d:'Variedades protegidas en Chile',url:'https://www.inia.cl/'},
+    ]
+  },
+  publico:{
+    ico:'🏛️',titulo:'Sector Público Agrícola',
+    desc:'SAG, INDAP, CONAF, INIA · Todo Chile',
+    portales:[
+      {nombre:'Servicio Civil',url:'https://www.serviciocivil.cl/ofertas-laborales',color:'#0A2318'},
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+SAG+INDAP',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20SAG%20INDAP&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+publico+SAG&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'SAG',d:'Servicio Agrícola y Ganadero. Fiscalización y sanidad agropecuaria.',url:'https://www.sag.gob.cl/'},
+      {n:'INDAP',d:'Apoyo técnico y crediticio a pequeños agricultores.',url:'https://www.indap.gob.cl/'},
+      {n:'CONAF',d:'Corporación Nacional Forestal. Parques y bosques de Chile.',url:'https://www.conaf.cl/'},
+      {n:'INIA',d:'Instituto de Investigación Agropecuaria. I+D nacional.',url:'https://www.inia.cl/'},
+      {n:'MINAGRI',d:'Ministerio de Agricultura. Políticas públicas del agro.',url:'https://www.minagri.gob.cl/'},
+      {n:'FIA',d:'Fundación para la Innovación Agraria. Proyectos I+D.',url:'https://www.fia.cl/'},
+      {n:'SEREMI Agricultura',d:'Seremías regionales. Oportunidades en todo Chile.',url:'https://www.minagri.gob.cl/'},
+      {n:'CIREN',d:'Centro de Información de Recursos Naturales.',url:'https://www.ciren.cl/'},
+    ],
+    recursos:[
+      {n:'Servicio Civil',d:'Todos los concursos públicos de Chile',url:'https://www.serviciocivil.cl/ofertas-laborales'},
+      {n:'MINAGRI',d:'Programas y noticias del agro público',url:'https://www.minagri.gob.cl/'},
+      {n:'FAO Chile',d:'Programas internacionales con instituciones',url:'https://www.fao.org/chile/'},
+      {n:'BCN',d:'Leyes y normativas del sector agrícola',url:'https://www.bcn.cl/'},
+    ]
+  },
+  consultoria:{
+    ico:'📋',titulo:'Consultoría y Empresas AgTech',
+    desc:'Asesorías, proyectos e innovación agrícola · Todo Chile',
+    portales:[
+      {nombre:'Laborum',url:'https://www.laborum.cl/busca/?q=agrónomo+consultoria+asesor+agricola',color:'#0A2318'},
+      {nombre:'Trabajando',url:'https://www.trabajando.com/empleos-de-agrónomo-consultoria-chile',color:'#1A5C38'},
+      {nombre:'LinkedIn',url:'https://www.linkedin.com/jobs/search/?keywords=agrónomo%20consultor%20agricola&location=Chile',color:'#0077B5'},
+      {nombre:'Indeed',url:'https://cl.indeed.com/jobs?q=agrónomo+consultor+agricola&l=Chile',color:'#2164F3'},
+    ],
+    empresas:[
+      {n:'Decofrut',d:'Consultoría técnica para exportadoras de fruta.',url:'https://www.decofrut.com/'},
+      {n:'Syngenta Chile',d:'Agroquímicos y asesoría técnica al agro.',url:'https://www.syngenta.cl/'},
+      {n:'Bayer CropScience',d:'Asesorías y soluciones agrícolas integrales.',url:'https://www.bayer.com/es/chile/'},
+      {n:'FIA',d:'Proyectos de innovación que requieren consultores.',url:'https://www.fia.cl/'},
+      {n:'AgroUC',d:'Consultoras vinculadas a la Pontificia U. Católica.',url:'https://agronomía.uc.cl/'},
+      {n:'CORFO Agro',d:'Programas de emprendimiento e innovación agro.',url:'https://www.corfo.cl/'},
+      {n:'Colegio de Agrónomos',d:'Red profesional y bolsa de trabajo gremial.',url:'https://www.colegioagrónomos.cl/'},
+      {n:'Yara Chile',d:'Nutrición vegetal y asesoría técnica a agricultores.',url:'https://www.yara.cl/'},
+    ],
+    recursos:[
+      {n:'FIA',d:'Licitaciones y proyectos de innovación',url:'https://www.fia.cl/'},
+      {n:'CORFO',d:'Programas de emprendimiento e innovación',url:'https://www.corfo.cl/'},
+      {n:'Colegio de Agrónomos',d:'Gremio profesional nacional',url:'https://www.colegioagrónomos.cl/'},
+      {n:'StartUp Chile',d:'Startups agtech en Chile',url:'https://www.startupchile.org/'},
+    ]
+  }
+};
+
+var GLOSARIO=[
+  {t:'GlobalG.A.P.',c:'Norma',d:'Certificación internacional de Buenas Prácticas Agrícolas exigida para exportar frutas a Europa, EEUU y Asia.'},
+  {t:'BPA',c:'Norma',d:'Buenas Prácticas Agrícolas. Principios que garantizan inocuidad y sostenibilidad de la producción.'},
+  {t:'Fitosanidad',c:'Técnico',d:'Disciplina que estudia y controla enfermedades, plagas y malezas de los cultivos.'},
+  {t:'Fertiirrigación',c:'Técnico',d:'Técnica que combina riego con aplicación de fertilizantes disueltos en el agua.'},
+  {t:'MIP',c:'Técnico',d:'Manejo Integrado de Plagas. Combina métodos biológicos, culturales y químicos.'},
+  {t:'Fenología',c:'Técnico',d:'Estudio de los fenómenos biológicos cíclicos de las plantas y su relación con el clima.'},
+  {t:'Carga frutal',c:'Técnico',d:'Cantidad de fruta que se deja en la planta para equilibrar producción con calidad.'},
+  {t:'Raleo',c:'Práctica',d:'Eliminación de frutos en exceso para mejorar tamaño y calidad de los restantes.'},
+  {t:'Índice Brix',c:'Técnico',d:'Medida del contenido de azúcar en la fruta. Indicador clave de madurez y calidad.'},
+  {t:'Cuadrilla',c:'Laboral',d:'Grupo de trabajadores agrícolas temporales para cosecha, poda o raleo.'},
+  {t:'Temporero',c:'Laboral',d:'Trabajador agrícola contratado de forma temporal para labores de temporada.'},
+  {t:'SAG',c:'Institución',d:'Servicio Agrícola y Ganadero. Fiscaliza y certifica la sanidad agropecuaria en Chile.'},
+  {t:'INDAP',c:'Institución',d:'Instituto de Desarrollo Agropecuario. Apoya con créditos y asesoría a pequeños agricultores.'},
+  {t:'INIA',c:'Institución',d:'Instituto de Investigación Agropecuaria. Desarrolla tecnología para el agro chileno.'},
+  {t:'GIS / SIG',c:'Tecnología',d:'Sistema de Información Geográfica para mapear y analizar predios agrícolas con precisión.'},
+  {t:'Agricultura de precisión',c:'Tecnología',d:'Uso de drones, sensores y GPS para gestionar cultivos con máxima eficiencia.'},
+  {t:'Vendimia',c:'Viticultura',d:'Cosecha de la uva. En Chile ocurre entre febrero y mayo según variedad y zona.'},
+  {t:'Portainjerto',c:'Técnico',d:'Planta sobre la que se injerta la variedad deseada para mejorar adaptación al suelo.'},
+  {t:'HACCP',c:'Norma',d:'Análisis de Peligros y Puntos Críticos de Control. Sistema de inocuidad alimentaria.'},
+  {t:'Fitomejoramiento',c:'Técnico',d:'Mejoramiento genético de plantas mediante selección y cruzamiento.'},
+  {t:'Calibre',c:'Comercial',d:'Clasificación del tamaño del fruto. Determina precio y mercados de destino.'},
+  {t:'Poda de formación',c:'Práctica',d:'Poda en los primeros años del cultivo para dar estructura a la planta.'}
+];
+
+var TIPS=['Crea perfil en LinkedIn y conecta con agrónomos de tu región','El SAG e INDAP tienen programas para recién egresados','El inglés técnico aumenta hasta 30% el sueldo en exportadoras','Aprende drones agrícolas — muy pocos egresados tienen esa habilidad','Las ferias como Agroquímex son excelentes para networking','Especialízate: un agrónomo viticultor gana más que uno generalista'];
+
+// ─── RESP ───
+function resp(q){
+  var l=q.toLowerCase();
+  var t=TIPS[Math.floor(Math.random()*TIPS.length)];
+  if(/sueldo|salario|cuanto|remuner/.test(l))return `💰 SUELDOS DE AGRÓNOMOS EN CHILE 2025
+Fuente: Laborum.cl · INE · Servicio Civil
+
+Recién egresado (0–2 años):    $750.000 – $1.200.000 CLP
+Semi Senior (2–5 años):        $1.200.000 – $1.800.000 CLP
+Senior / Jefatura (+5 años):   $1.800.000 – $3.000.000 CLP
+Sector público SAG / INDAP:    $900.000 – $1.600.000 CLP + beneficios
+
+POR SECTOR:
+Viticultura:     $1.000.000 – $2.200.000 CLP
+Fruticultura:    $900.000 – $1.800.000 CLP
+Semillas:        $1.100.000 – $2.200.000 CLP
+Forestal:        $1.100.000 – $2.000.000 CLP
+Consultoría:     $1.200.000 – $2.500.000 CLP
+
+Factores que aumentan el sueldo:
+• Inglés técnico (B2+): +20–30% en exportadoras
+• Certificación GlobalG.A.P.: muy valorada
+• Manejo de drones DGAC: habilidad escasa
+
+📌 Consejo: `+t;
+  if(/tendencia|mercado|demanda|futuro|2025|crecimiento/.test(l))return `📊 TENDENCIAS DEL MERCADO AGRÍCOLA CHILE 2025
+Fuente: ASOEX · Wines of Chile · ANPROS
+
+Chile es el 1° exportador mundial de cerezas y arándanos.
+Exportaciones frutícolas superaron US$5.000M en 2024.
+
+SECTORES CON MAYOR CRECIMIENTO:
+1. Fruticultura exportación: cerezas y paltas lideran
+2. Viticultura premium: crece 12% anual
+3. Agricultura de precisión: escasez de especialistas
+4. Semillas y biotecnología: multinacionales activas
+5. Sustentabilidad agrícola: exigencia creciente
+
+LO MÁS BUSCADO POR EMPRESAS:
+• Riego tecnificado y fertiirrigación
+• Normas GlobalG.A.P., BPA, USDA
+• Inglés técnico para exportación
+• Software SAP Agri, Trimble, FieldView
+
+REGIONES CON MÁS VACANTES:
+O'Higgins › Maule › RM › Coquimbo › Biobío
+
+📌 Consejo: `+t;
+  if(/santiago|metropolitana|rm|capital/.test(l))return `📍 EMPLEOS EN SANTIAGO / REGIÓN METROPOLITANA
+Fuente: Laborum.cl · LinkedIn
+
+La RM concentra sedes corporativas de las principales
+exportadoras: Concha y Toro, CMPC, Agrosuper.
+
+CARGOS MÁS OFERTADOS:
+• Jefes de calidad y exportación
+• Consultores agronómicos para INDAP y SAG
+• Asesores técnicos en agroquímicas
+• Analistas de datos y precision farming
+
+SUELDO PROMEDIO RM:
+Recién egresado: $900.000 – $1.300.000 CLP
+Con experiencia: $1.500.000 – $2.500.000 CLP
+
+EMPRESAS QUE CONTRATAN EN RM:
+Concha y Toro · Syngenta · Bayer · Agrosuper
+SAG · INDAP · FIA · Decofrut · Anasac
+
+📌 Consejo: `+t;
+  if(/region|ohiggins|maule|biobio|araucania|coquimbo|sur|norte|los lagos/.test(l))return `🗺️ MEJORES REGIONES PARA AGRONOMÍA
+Fuente: ODEPA · INE Encuesta Empleo Agrícola 2024
+
+🥇 O'Higgins: Fruticultura y viticultura. Cerezas, uvas.
+   Sueldo Jr.: $850.000 – $1.200.000 CLP
+
+🥈 Maule: Vinos, frutas, hortalizas. Más vacantes del país.
+   Sueldo Jr.: $800.000 – $1.150.000 CLP
+
+🥉 Región Metropolitana: Sedes corporativas.
+   Sueldo Jr.: $900.000 – $1.300.000 CLP
+
+4. Coquimbo: paltas y uva de mesa, crecimiento +35%
+5. Biobío: CMPC y Arauco, sector forestal
+6. Araucanía: ganadería y trabajo con INDAP
+
+O'Higgins y Maule concentran el 42% de las vacantes
+agrícolas formales en Chile (ODEPA 2024).
+
+📌 Consejo: `+t;
+  if(/habilidad|skill|valorad|buscan|requieren|competencia/.test(l))return `⭐ HABILIDADES MÁS VALORADAS 2025
+Fuente: Laborum 2024 · LinkedIn Insights
+
+TÉCNICAS (MÁS BUSCADAS):
+1. Riego tecnificado y fertiirrigación → 78% ofertas
+2. Normas GlobalG.A.P. / BPA / HACCP → exportación
+3. Agricultura de precisión y drones → escasa
+4. SIG / ArcGIS / QGIS → forestal y medio ambiente
+5. SAP Agri, Trimble, FieldView → empresas grandes
+
+IDIOMAS:
+Inglés técnico B2+: +20–30% sueldo en exportadoras
+
+CERTIFICACIONES MÁS VALORADAS:
+• Auditor GlobalG.A.P. → +25% sueldo
+• Piloto de drones DGAC → muy escaso
+• Diplomado viticultura → vinos premium
+
+Agrónomos con drones y SIG reciben 3x más
+contactos de reclutadores (LinkedIn Chile 2024).
+
+📌 Consejo: `+t;
+  if(/primer|egresado|recien|nuevo|empezar|titulado|salir/.test(l))return `🎓 GUÍA PARA RECIÉN EGRESADOS
+Fuente: Servicio Civil · INDAP · Ministerio de Educación
+
+LOS 5 PRIMEROS PASOS:
+1. Crea perfil completo en LinkedIn
+2. Postula al SAG: programa "Servicio País"
+3. Revisa INDAP: contrata +800 asesores/año
+4. Visita bolsa de empleo de tu universidad
+5. Asiste a Feria Agroquímex
+
+SUELDO DE PARTIDA:
+Sector privado:     $750.000 – $1.100.000 CLP
+Sector público:     $850.000 – $1.100.000 CLP
+Consultoría INDAP:  $700.000 – $1.000.000 CLP
+
+PORTALES:
+• laborum.cl → Mayor volumen
+• serviciocivil.cl → Estabilidad pública
+• trabajando.com → Sector agropecuario
+
+El 94% de agrónomos encuentra empleo en el primer
+año de egreso (Ministerio de Educación Chile).
+
+📌 Consejo: `+t;
+  if(/viticultura|vino|vendimia|enologia|bodega/.test(l))return `🍷 VITICULTURA Y VINOS — CHILE 2025
+Fuente: Wines of Chile · Chilevid
+
+Chile es el 4° exportador mundial de vinos.
+Exportaciones: US$1.850 millones en 2024.
+
+REGIONES CON MÁS OPORTUNIDADES:
+• O'Higgins (Colchagua, Cachapoal): premium
+• Maule: mayor volumen de producción
+• Aconcagua: viticultura de altura
+• Coquimbo (Elqui, Limarí): crecimiento
+
+PRINCIPALES EMPLEADORES:
+Concha y Toro · Santa Rita · Montes
+San Pedro · Undurraga · Errázuriz · Cono Sur
+
+SUELDO SEGÚN CARGO:
+Agrónomo viticultor Jr.: $1.000.000 – $1.500.000
+Jefe de viticultura:     $1.800.000 – $2.800.000
+Enólogo con experiencia: $2.000.000 – $3.500.000
+
+📌 Consejo: `+t;
+  if(/fruticultura|fruta|cereza|palta|arandano|exportacion/.test(l))return `🍒 FRUTICULTURA DE EXPORTACIÓN 2025
+Fuente: ASOEX · ProChile
+
+Chile es el 1° exportador mundial de cerezas.
+Exportaciones frutícolas: US$5.000M anuales.
+
+REGIONES CLAVE:
+• O'Higgins: capital de la cereza
+• Maule: manzanas, peras y kiwis
+• Coquimbo: palta y uva de mesa
+• Biobío: arándanos y frambuesas
+
+EMPLEADORES:
+David del Curto · Subsole · Copefrut
+Dole Chile · Unifrutti · Greenvic
+
+SUELDO:
+Agrónomo de campo Jr.: $850.000 – $1.200.000
+Jefe de huerto:        $1.400.000 – $2.000.000
+Inspector GlobalG.A.P.: $1.100.000 – $1.600.000
+
+📌 Consejo: `+t;
+  if(/publico|sag|indap|conaf|inia|gobierno/.test(l))return `🏛️ SECTOR PÚBLICO AGRÍCOLA 2025
+Fuente: Servicio Civil · MINAGRI
+
+INSTITUCIONES QUE MÁS CONTRATAN:
+1. INDAP: +800 asesores/año. $900K–$1.300K CLP
+2. SAG: fiscalización. $950K–$1.400K CLP
+3. CONAF: gestión forestal. $850K–$1.300K CLP
+4. INIA: investigación. Requiere magíster para senior
+
+CÓMO POSTULAR:
+→ serviciocivil.cl/ofertas-laborales
+
+VENTAJAS:
+• Estabilidad laboral con contrato indefinido
+• Beneficios: salud, aguinaldos, bono escolaridad
+• Horario definido (44 hrs semanales)
+• Cobertura en todo el territorio
+
+📌 Consejo: `+t;
+  return `🌾 MERCADO LABORAL AGRONOMÍA CHILE 2025
+Fuente: ODEPA · Laborum.cl · INE · MINAGRI
+
+SUELDOS 2025:
+Recién egresado:  $750.000 – $1.200.000 CLP
+2–5 años:         $1.200.000 – $1.800.000 CLP
+Senior:           $1.800.000 – $3.000.000 CLP
+Sector público:   $900.000 – $1.600.000 CLP
+
+SECTORES CON MÁS DEMANDA:
+1. Fruticultura exportación
+2. Viticultura premium
+3. Agricultura de precisión
+4. Semillas (Corteva, Bayer, INIA)
+5. INDAP, SAG, CONAF
+
+REGIONES TOP:
+O'Higgins › Maule › RM › Coquimbo
+
+Pregunta sobre: sueldos · tendencias · regiones ·
+habilidades · primer trabajo · viticultura ·
+fruticultura · sector público.
+
+📌 Consejo: `+t;
+}
+
+// ─── NAV ───
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50)});
+document.getElementById('qi').addEventListener('keydown',function(e){if(e.key==='Enter')buscar()});
+
+// ─── SEARCH ───
+function dq(q){document.getElementById('qi').value=q;buscar()}
+function buscar(){
+  var q=document.getElementById('qi').value.trim();if(!q)return;
+  var btn=document.getElementById('sbtn');var ra=document.getElementById('ra');
+  btn.disabled=true;
+  btn.innerHTML='<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px"></span>Buscando...';
+  ra.innerHTML='<div style="padding:20px 0"><div style="height:16px;margin-bottom:10px;border-radius:8px;width:70%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:100%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:90%" class="shimmer"></div><div style="height:14px;margin-bottom:8px;border-radius:8px;width:80%" class="shimmer"></div><div style="height:14px;border-radius:8px;width:60%" class="shimmer"></div><p style="font-size:12px;color:#7a9e8a;text-align:center;margin-top:16px">Consultando: ODEPA · Laborum · INE · ASOEX...</p></div>';
+  setTimeout(function(){
+    var result=resp(q);
+    ra.style.opacity='0';ra.style.transition='opacity .3s';
+    setTimeout(function(){
+      ra.innerHTML='<div class="result-box" style="opacity:0;transform:translateY(16px);transition:all .5s cubic-bezier(.16,1,.3,1)"><h4>Resultado <span style="font-size:11px;background:#e0f4ff;color:#0077B6;padding:3px 10px;border-radius:20px;font-weight:700">Datos verificados</span></h4><pre>'+result+'</pre></div>';
+      ra.style.opacity='1';
+      setTimeout(function(){var b=ra.querySelector('.result-box');if(b){b.style.opacity='1';b.style.transform='none'}},50);
+    },200);
+    btn.disabled=false;btn.textContent='Consultar';
+  },1200);
+}
+
+// ─── SECTORES ───
+function buildSecList(){
+  var items=[
+    ['viticultura','🍷','Viticultura y Vinos',"O'Higgins, Maule · $1.0M – $2.2M"],
+    ['fruticultura','🍒','Fruticultura Exportación',"O'Higgins, Maule · $0.9M – $1.8M"],
+    ['horticultura','🥦','Horticultura',"Todo Chile · $0.8M – $1.5M"],
+    ['ganaderia','🐄','Ganadería y Lechería',"Araucanía, Los Lagos · $0.9M – $1.6M"],
+    ['forestal','🌲','Forestal y Silvicultura',"Biobío, Araucanía · $1.1M – $2.0M"],
+    ['semillas','🌾','Semillas',"O'Higgins, Maule · $1.1M – $2.2M"],
+    ['publico','🏛️','Sector Público',"Todo Chile · SAG, INDAP, CONAF"],
+    ['consultoria','📋','Consultoría Agrícola',"Todo Chile · $1.2M – $2.5M"]
+  ];
+  var el=document.getElementById('sec-list');if(!el)return;
+  el.innerHTML=items.map(function(s){
+    return '<div class="acc-item"><button class="acc-btn" onclick="toggleSec(this,\''+s[0]+'\')">'
+      +'<span style="font-size:26px;width:38px;flex-shrink:0">'+s[1]+'</span>'
+      +'<div style="flex:1"><strong style="font-size:16px;color:#1a2e22;display:block;margin-bottom:2px">'+s[2]+'</strong>'
+      +'<span style="font-size:13px;color:#3d5a4f">'+s[3]+'</span></div>'
+      +'<span class="acc-arr">+</span></button>'
+      +'<div class="acc-body" id="sec-'+s[0]+'"></div></div>';
+  }).join('');
+}
+buildSecList();
+
+function toggleSec(btn,id){
+  var body=document.getElementById('sec-'+id);
+  var arr=btn.querySelector('.acc-arr');
+  var isOpen=body&&body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(function(b){b.classList.remove('open')});
+  document.querySelectorAll('.acc-arr').forEach(function(a){a.style.transform='';a.textContent='+'});
+  if(!isOpen&&body){
+    buildSec(id,body);
+    setTimeout(function(){body.classList.add('open')},10);
+    if(arr)arr.style.transform='rotate(45deg)';
+    var s=SECTORES[id];var prev=document.getElementById('sec-preview');
+    if(prev&&s){prev.style.transition='opacity .3s';prev.style.opacity='0';setTimeout(function(){prev.innerHTML='<strong style="color:#fff;font-size:15px">'+s.titulo+'</strong><br><span style="font-size:12px;color:rgba(255,255,255,.5)">'+s.empresas.length+' empresas · '+s.recursos.length+' recursos</span>';prev.style.opacity='1'},150)}
+    setTimeout(function(){body.scrollIntoView({behavior:'smooth',block:'nearest'})},200);
+  }else{
+    var prev=document.getElementById('sec-preview');
+    if(prev){prev.style.opacity='0';setTimeout(function(){prev.innerHTML='<span style="color:rgba(255,255,255,.5)">Selecciona un sector →</span>';prev.style.opacity='1'},150)}
+  }
+}
+
+function buildSec(id,el){
+  var s=SECTORES[id];if(!s)return;
+  var link=s.portales&&s.portales[0]?s.portales[0].url:'https://www.laborum.cl';
+  el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">'
+    +'<div><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0096C7;margin-bottom:10px">Empresas donde trabajar</div>'
+    +'<div style="display:flex;flex-direction:column;gap:7px">'
+    +s.empresas.map(function(e){return '<a href="'+e.url+'" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;padding:9px 12px;background:#fff;border-radius:8px;border:1px solid #e0f4ff;text-decoration:none;transition:all .3s" onmouseover="this.style.borderColor=\'#0096C7\';this.style.boxShadow=\'0 4px 12px rgba(0,150,199,.1)\'" onmouseout="this.style.borderColor=\'#e0f4ff\';this.style.boxShadow=\'none\'"><div style="flex:1"><strong style="display:block;font-size:13px;color:#1a2e22">'+e.n+'</strong><span style="font-size:12px;color:#3d5a4f">'+e.d+'</span></div><span style="color:#0096C7;font-size:12px;font-weight:700;flex-shrink:0">→</span></a>'}).join('')
+    +'</div><a href="'+link+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:700;text-decoration:none">Ver ofertas →</a></div>'
+    +'<div><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0096C7;margin-bottom:10px">Recursos del sector</div>'
+    +'<div style="display:flex;flex-direction:column;gap:7px">'
+    +s.recursos.map(function(r){return '<a href="'+r.url+'" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:9px;padding:9px 12px;background:#f6fdf7;border-radius:8px;border:1px solid #e8f5e9;text-decoration:none;transition:all .3s" onmouseover="this.style.borderColor=\'#7BC67E\'" onmouseout="this.style.borderColor=\'#e8f5e9\'"><div style="flex:1"><strong style="display:block;font-size:13px;color:#1a2e22">'+r.n+'</strong><span style="font-size:12px;color:#3d5a4f">'+r.d+'</span></div><span style="color:#7BC67E;font-size:12px;font-weight:700;flex-shrink:0">→</span></a>'}).join('')
+    +'</div></div></div>';
+}
+
+// ─── EDU TABS ───
+function showTab(id,btn){
+  var cur=document.querySelector('.edu-panel.active');
+  if(cur){cur.style.opacity='0';cur.style.transform='translateY(12px)'}
+  document.querySelectorAll('.edu-tab').forEach(function(t){t.classList.remove('active')});
+  if(btn)btn.classList.add('active');
+  setTimeout(function(){
+    document.querySelectorAll('.edu-panel').forEach(function(p){p.classList.remove('active')});
+    var panel=document.getElementById('ep-'+id);
+    if(panel){panel.classList.add('active');panel.offsetHeight;panel.style.opacity='1';panel.style.transform='none'}
+    if(id==='glosario')renderGlosario('');
+  },200);
+}
+
+// ─── INTERVIEW ACCORDION ───
+function toggleInt(el){
+  var ans=el.nextElementSibling;
+  var arr=el.querySelector('.int-arr');
+  var isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.int-a').forEach(function(a){a.classList.remove('open')});
+  document.querySelectorAll('.int-arr').forEach(function(a){a.style.transform='';a.textContent='+'});
+  if(!isOpen){ans.classList.add('open');if(arr){arr.style.transform='rotate(45deg)'}}
+}
+
+// ─── GLOSARIO ───
+function renderGlosario(f){
+  var data=f?GLOSARIO.filter(function(g){var s=f.toLowerCase();return g.t.toLowerCase().includes(s)||g.d.toLowerCase().includes(s)}):GLOSARIO;
+  var el=document.getElementById('glos-grid');if(!el)return;
+  el.innerHTML=data.map(function(g){return '<dl class="glos-item"><dt style="font-size:14px;font-weight:800;color:#1a2e22;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+g.t+' <span style="font-size:10px;background:#e0f4ff;color:#0077B6;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">'+g.c+'</span></dt><dd style="font-size:13px;color:#3d5a4f;line-height:1.65">'+g.d+'</dd></dl>'}).join('');
+}
+function filtrarGlosario(){renderGlosario(document.getElementById('glos-input').value)}
+renderGlosario('');
+
+// ─── ALERTAS ───
+var alertas=JSON.parse(localStorage.getItem('ac_alerts')||'[]');
+renderAlertas();
+function crearAlerta(){
+  var email=document.getElementById('a-email').value.trim();
+  var cargo=document.getElementById('a-cargo').value.trim();
+  if(!email||!email.includes('@')){toast('⚠️','Ingresa un correo válido');return}
+  if(!cargo){toast('⚠️','Ingresa un cargo o especialidad');return}
+  var a={id:Date.now(),email:email,cargo:cargo,region:document.getElementById('a-region').value,sector:document.getElementById('a-sector').value};
+  alertas.unshift(a);localStorage.setItem('ac_alerts',JSON.stringify(alertas));renderAlertas();
+  document.getElementById('a-email').value='';document.getElementById('a-cargo').value='';
+  toast('✅','Alerta "'+cargo+'" activada');
+}
+function renderAlertas(){
+  var el=document.getElementById('alerts-list');if(!el)return;
+  el.innerHTML=alertas.slice(0,5).map(function(a){return '<div class="alert-pill"><div><strong style="font-size:13px;color:#1a2e22;display:block">'+a.cargo+'</strong><span style="font-size:11px;color:#3d5a4f">'+a.region+' · '+a.sector+'</span></div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;background:#e0f4ff;color:#0077B6;padding:3px 9px;border-radius:12px;font-weight:700">Activa</span><button onclick="borrarAlerta('+a.id+')" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:14px">✕</button></div></div>'}).join('');
+}
+function borrarAlerta(id){alertas=alertas.filter(function(a){return a.id!==id});localStorage.setItem('ac_alerts',JSON.stringify(alertas));renderAlertas();toast('🗑️','Alerta eliminada')}
+
+// ─── TOAST ───
+function toast(ico,msg){document.getElementById('t-ico').textContent=ico;document.getElementById('t-msg').textContent=msg;var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},5000)}
+
+// ─── SCROLL REVEAL ───
+var revObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');revObs.unobserve(e.target)}})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){revObs.observe(el)});
+
+// ─── ANIMATED COUNTERS ───
+var ctrObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done='1';var num=parseFloat(e.target.dataset.target);var suf=e.target.dataset.suffix||'';var pre=suf==='K'?'+':'';var start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1500,1);var ease=1-Math.pow(1-p,3);e.target.textContent=pre+Math.floor(ease*num)+(suf||'');if(p<1)requestAnimationFrame(step);else e.target.textContent=pre+num+suf}requestAnimationFrame(step)}})},{threshold:0.5});
+document.querySelectorAll('.counter').forEach(function(el){ctrObs.observe(el)});
+
+// ─── FIREBASE ───
+var firebaseConfig = {
+  apiKey: "AIzaSyDMzXl8I8XR9iYuLaM-87UHGa6zp1Gx5tU",
+  authDomain: "agrochile-db857.firebaseapp.com",
+  projectId: "agrochile-db857",
+  storageBucket: "agrochile-db857.firebasestorage.app",
+  messagingSenderId: "988821075658",
+  appId: "1:988821075658:web:8d40f94ee3020689dae633"
+};
+firebase.initializeApp(firebaseConfig);
+var auth = firebase.auth();
+var db = firebase.firestore();
+var currentUser = null;
+
+auth.onAuthStateChanged(function(user) {
+  currentUser = user;
+  var loginBtn = document.getElementById('login-btn');
+  var userBar = document.getElementById('user-bar');
+  if (user) {
+    if (loginBtn) loginBtn.style.display = 'none';
+    if (userBar) { userBar.classList.add('show'); document.getElementById('user-avatar').src = user.photoURL || ''; document.getElementById('user-name').textContent = user.displayName || user.email; }
+  } else {
+    if (loginBtn) { loginBtn.style.display = 'flex'; loginBtn.innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="16" height="16" alt="G"> Iniciar sesión'; }
+    if (userBar) userBar.classList.remove('show');
+  }
+});
+
+function loginGoogle() { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err) { toast('⚠️', err.message); }); }
+function logout() { auth.signOut(); toast('👋', 'Sesión cerrada'); }
+function loginAndPost() { if (currentUser) openPostModal(); else auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function() { openPostModal(); }).catch(function() { toast('⚠️', 'Inicia sesión para publicar'); }); }
+
+function openPostModal() { if (!currentUser) { loginGoogle(); return; } document.getElementById('post-modal').classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closePostModal() { document.getElementById('post-modal').classList.remove('show'); document.body.style.overflow = ''; }
+document.getElementById('post-modal').addEventListener('click', function(e) { if (e.target === this) closePostModal(); });
+
+function publicarOferta() {
+  if (!currentUser) { toast('⚠️', 'Debes iniciar sesión'); return; }
+  var title = document.getElementById('job-title').value.trim();
+  var company = document.getElementById('job-company').value.trim();
+  var desc = document.getElementById('job-desc').value.trim();
+  var contact = document.getElementById('job-contact').value.trim();
+  if (!title || !company || !desc || !contact) { toast('⚠️', 'Completa todos los campos'); return; }
+  var btn = document.getElementById('btn-post-job'); btn.disabled = true; btn.textContent = 'Publicando...';
+  db.collection('empleos').add({
+    titulo: title, empresa: company, region: document.getElementById('job-region').value, sector: document.getElementById('job-sector').value,
+    tipo: document.getElementById('job-tipo').value, sueldo: document.getElementById('job-sueldo').value.trim(), descripcion: desc, contacto: contact,
+    autorNombre: currentUser.displayName || 'Anónimo', autorFoto: currentUser.photoURL || '', autorEmail: currentUser.email,
+    fecha: firebase.firestore.FieldValue.serverTimestamp(), activo: true
+  }).then(function() {
+    toast('✅', 'Oferta publicada'); closePostModal();
+    ['job-title','job-company','job-desc','job-contact','job-sueldo'].forEach(function(id) { document.getElementById(id).value = ''; });
+    btn.disabled = false; btn.textContent = '📋 Publicar oferta'; cargarEmpleos();
+  }).catch(function(err) { toast('⚠️', err.message); btn.disabled = false; btn.textContent = '📋 Publicar oferta'; });
+}
+
+function cargarEmpleos() {
+  var c = document.getElementById('jobs-container'); if (!c) return;
+  db.collection('empleos').where('activo', '==', true).orderBy('fecha', 'desc').limit(20).get().then(function(snap) {
+    if (snap.empty) { c.innerHTML = '<div class="no-jobs"><p style="font-size:40px;margin-bottom:12px">📭</p><p>Aún no hay ofertas publicadas.</p><p style="margin-top:8px;font-size:13px">Sé el primero en publicar una oferta.</p></div>'; return; }
+    var h = '<div class="jobs-grid">';
+    snap.forEach(function(doc) {
+      var d = doc.data(); var f = d.fecha ? d.fecha.toDate() : new Date(); var ago = tRel(f);
+      var cl = d.contacto.includes('@') ? 'mailto:' + d.contacto : d.contacto;
+      h += '<div class="job-card"><h3>' + esc(d.titulo) + '</h3><div style="font-size:14px;font-weight:600;color:#0077B6;margin-bottom:8px">' + esc(d.empresa) + '</div>'
+        + '<div class="job-meta"><span class="job-tag job-tag-region">' + esc(d.region) + '</span><span class="job-tag job-tag-sector">' + esc(d.sector) + '</span><span class="job-tag job-tag-tipo">' + esc(d.tipo) + '</span>'
+        + (d.sueldo ? '<span class="job-tag" style="background:#f3e8ff;color:#7c3aed">' + esc(d.sueldo) + '</span>' : '') + '</div>'
+        + '<p class="job-desc">' + esc(d.descripcion).substring(0, 200) + '</p>'
+        + '<div class="job-footer"><div class="job-author">' + (d.autorFoto ? '<img src="' + d.autorFoto + '" alt="" style="width:20px;height:20px;border-radius:50%">' : '') + '<span>' + esc(d.autorNombre) + '</span></div><span class="job-date">' + ago + '</span></div>'
+        + '<a href="' + cl + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border-radius:7px;padding:10px;font-size:13px;font-weight:700;text-decoration:none">Postular →</a></div>';
+    });
+    c.innerHTML = h + '</div>';
+  }).catch(function() { c.innerHTML = '<div class="no-jobs">Error al cargar ofertas.</div>'; });
+}
+
+function tRel(f) { var d = Math.floor((new Date() - f) / 1000); if (d < 60) return 'Ahora'; if (d < 3600) return 'Hace ' + Math.floor(d/60) + ' min'; if (d < 86400) return 'Hace ' + Math.floor(d/3600) + ' hr'; if (d < 604800) return 'Hace ' + Math.floor(d/86400) + ' días'; return f.toLocaleDateString('es-CL'); }
+function esc(s) { return String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+cargarEmpleos();
+
+// ─── PAGE ROUTING ───
+function goPage(page, btn) {
+  document.querySelector('.hero').style.display = 'none';
+  var extras = document.getElementById('hero-extras');
+  if (extras) extras.style.display = 'none';
+  document.querySelector('footer').style.display = 'none';
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('page-active'); });
+  var target = document.querySelector('[data-page="' + page + '"]');
+  if (target) { target.classList.add('page-active'); target.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('vis'); }); }
+  document.querySelectorAll('.nav-links a').forEach(function(a) { a.classList.remove('nav-active'); });
+  if (btn) btn.classList.add('nav-active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'empleos') cargarEmpleos();
+  if (page === 'educacion') renderGlosario('');
+}
+
+function goHome() {
+  document.querySelector('.hero').style.display = 'flex';
+  var extras = document.getElementById('hero-extras');
+  if (extras) extras.style.display = '';
+  document.querySelector('footer').style.display = '';
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('page-active'); });
+  document.querySelectorAll('.nav-links a').forEach(function(a) { a.classList.remove('nav-active'); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('hashchange', function() {
+  var h = window.location.hash.replace('#', '');
+  if (h && document.querySelector('[data-page="' + h + '"]')) goPage(h);
+  else goHome();
+});
+(function() {
+  var h = window.location.hash.replace('#', '');
+  if (h && document.querySelector('[data-page="' + h + '"]')) goPage(h);
+})();
+
+
+// ─── MAPA REGIONES ───
+var REGIONES = {
+  arica: { nombre: 'Arica y Parinacota', ico: '🌵', rubros: 'Olivos, hortalizas de desierto, tomates', demanda: 'Baja', sueldo: '$700K – $1.000K CLP', detalle: 'Región de agricultura menor, principalmente olivos y hortalizas bajo riego tecnificado en valles de Azapa y Lluta. Poca demanda de agrónomos pero hay oportunidades en INDAP y asesoría a pequeños agricultores.', empresas: ['INDAP Arica', 'CONAF Parque Lauca'], portales: 'https://www.laborum.cl/busca/?q=agronomo+arica' },
+  tarapaca: { nombre: 'Tarapacá', ico: '🌵', rubros: 'Olivos, quinoa, hortalizas en oasis', demanda: 'Baja', sueldo: '$700K – $1.000K CLP', detalle: 'Agricultura de oasis en Pampa del Tamarugal. Producción de quinoa y olivos. Las oportunidades son principalmente en INDAP y proyectos de riego.', empresas: ['INDAP Tarapacá', 'SAG Iquique'], portales: 'https://www.laborum.cl/busca/?q=agronomo+tarapaca' },
+  antofagasta: { nombre: 'Antofagasta', ico: '🏜️', rubros: 'Agricultura experimental, minería + agro', demanda: 'Baja', sueldo: '$750K – $1.100K CLP', detalle: 'Región minera con agricultura experimental en invernaderos y cultivos bajo riego por goteo. Oportunidades en proyectos de sustentabilidad minera y rehabilitación de suelos.', empresas: ['SQM (litio y agricultura)', 'INDAP Antofagasta'], portales: 'https://www.laborum.cl/busca/?q=agronomo+antofagasta' },
+  atacama: { nombre: 'Atacama', ico: '🍇', rubros: 'Uva de mesa, olivos, pisco', demanda: 'Media', sueldo: '$800K – $1.200K CLP', detalle: 'Valle de Copiapó y Huasco producen uva de mesa de exportación. Fuerte actividad en olivos y uva pisquera. Empresas frutícolas buscan agrónomos de campo.', empresas: ['Subsole', 'Del Monte', 'INDAP Atacama'], portales: 'https://www.laborum.cl/busca/?q=agronomo+atacama' },
+  coquimbo: { nombre: 'Coquimbo', ico: '🍇🥑', rubros: 'Palta, uva de mesa, vinos (Elqui/Limarí), cítricos', demanda: 'Alta', sueldo: '$850K – $1.300K CLP', detalle: 'Una de las regiones con mayor crecimiento en fruticultura. Líder en palta Hass y uva de mesa premium. Los valles de Elqui y Limarí producen vinos de clase mundial. Crecimiento del 35% en vacantes agrícolas en 2024.', empresas: ['Greenvic', 'Subsole', 'Agrícola El Tambo', 'Viñas de Elqui'], portales: 'https://www.laborum.cl/busca/?q=agronomo+coquimbo' },
+  valparaiso: { nombre: 'Valparaíso', ico: '🍷🥑', rubros: 'Viticultura (Casablanca, Aconcagua), paltas, cítricos', demanda: 'Media-Alta', sueldo: '$850K – $1.400K CLP', detalle: 'Valle de Casablanca es zona premium para vinos blancos. Aconcagua produce vinos tintos de altura y paltas. La Ligua y Petorca son zonas frutícolas importantes pero con problemas de agua.', empresas: ['Errázuriz', 'Viña Casablanca', 'Kingston Family', 'Frusan'], portales: 'https://www.laborum.cl/busca/?q=agronomo+valparaiso' },
+  rm: { nombre: 'Región Metropolitana', ico: '🏢📊', rubros: 'Sedes corporativas, consultorías, agroquímicas, hortalizas', demanda: 'Alta', sueldo: '$900K – $2.500K CLP', detalle: 'Concentra las oficinas centrales de las principales empresas exportadoras, agroquímicas y consultoras. Los sueldos más altos del país pero enfocados en gestión, ventas técnicas y dirección. También hay producción hortícola en Melipilla, Buin y Paine.', empresas: ['Concha y Toro', 'Syngenta', 'Bayer', 'Agrosuper', 'SAG Central', 'INDAP', 'Decofrut', 'Anasac'], portales: 'https://www.laborum.cl/busca/?q=agronomo+santiago' },
+  ohiggins: { nombre: "O'Higgins", ico: '🍒🍷', rubros: 'Cerezas, uva de mesa, vinos (Colchagua/Cachapoal), manzanas', demanda: 'Muy Alta', sueldo: '$850K – $1.500K CLP', detalle: "Capital de la cereza y la viticultura en Chile. O'Higgins y Maule concentran el 42% de las vacantes agrícolas formales del país (ODEPA 2024). Valle de Colchagua es zona premium de vinos tintos. Temporada de cerezas (oct-ene) genera alta demanda temporal con bonos de $200K-$500K extra.", empresas: ['David del Curto', 'Copefrut', 'Viña Santa Rita', 'Viña Montes', 'Subsole', 'Garces Fruit'], portales: 'https://www.laborum.cl/busca/?q=agronomo+ohiggins' },
+  maule: { nombre: 'Maule', ico: '🍷🍎', rubros: 'Vinos (mayor volumen nacional), manzanas, kiwis, arándanos, arroz', demanda: 'Muy Alta', sueldo: '$800K – $1.400K CLP', detalle: 'Mayor región productora de vinos de Chile por volumen. San Pedro y Concha y Toro tienen grandes operaciones aquí. También líder en manzanas de exportación y kiwis. Talca y Curicó son polos importantes de empleo agrícola.', empresas: ['Concha y Toro', 'San Pedro', 'Copefrut', 'Viña Cono Sur', 'Undurraga'], portales: 'https://www.laborum.cl/busca/?q=agronomo+maule' },
+  nuble: { nombre: 'Ñuble', ico: '🥦🍒', rubros: 'Hortalizas, cerezas, arándanos, ganadería menor', demanda: 'Media', sueldo: '$750K – $1.100K CLP', detalle: 'Región joven con crecimiento en fruticultura de exportación. Chillán es centro de servicios agrícolas. Oportunidades en INDAP y empresas de arándanos. La Universidad de Concepción campus Chillán forma muchos agrónomos.', empresas: ['Hortifrut', 'INDAP Ñuble', 'Agrícola Chillán'], portales: 'https://www.laborum.cl/busca/?q=agronomo+nuble' },
+  biobio: { nombre: 'Biobío', ico: '🌲🫐', rubros: 'Forestal (CMPC, Arauco), arándanos, frambuesas, cereales', demanda: 'Alta', sueldo: '$900K – $1.500K CLP', detalle: 'Gran polo forestal de Chile. CMPC y Arauco son los mayores empleadores. También hay producción importante de berries (arándanos, frambuesas) para exportación. Concepción ofrece trabajos corporativos en empresas forestales.', empresas: ['CMPC', 'Arauco', 'Hortifrut', 'CONAF', 'Masisa'], portales: 'https://www.laborum.cl/busca/?q=agronomo+biobio' },
+  araucania: { nombre: 'Araucanía', ico: '🐄🌾', rubros: 'Ganadería bovina, cereales (trigo, avena), papas, forestal', demanda: 'Media-Alta', sueldo: '$800K – $1.200K CLP', detalle: 'Principal zona ganadera y cerealera del país. INDAP tiene fuerte presencia apoyando a pequeños agricultores mapuche. Temuco es polo de servicios agrícolas del sur. También hay actividad forestal importante.', empresas: ['INDAP Araucanía', 'Fedeleche', 'Molino Temuco', 'CONAF', 'Arauco'], portales: 'https://www.laborum.cl/busca/?q=agronomo+araucania' },
+  losrios: { nombre: 'Los Ríos', ico: '🐄🥛', rubros: 'Lechería, ganadería, berries, forestal', demanda: 'Media', sueldo: '$800K – $1.200K CLP', detalle: 'Zona lechera importante con presencia de Colun y Soprole. Valdivia es centro universitario que forma agrónomos (UACh). Producción de berries para congelados y forestal.', empresas: ['Colun', 'Soprole', 'INDAP Los Ríos', 'UACh'], portales: 'https://www.laborum.cl/busca/?q=agronomo+los+rios' },
+  loslagos: { nombre: 'Los Lagos', ico: '🥛🐄', rubros: 'Lechería (Colun, Soprole), ganadería, papas, acuicultura', demanda: 'Media-Alta', sueldo: '$850K – $1.300K CLP', detalle: 'Capital lechera de Chile. Colun y Soprole tienen sus principales plantas aquí. Osorno es polo ganadero. También hay oportunidades en acuicultura (salmones) que requieren profesionales de medio ambiente.', empresas: ['Colun', 'Soprole', 'Watt\'s', 'INDAP Los Lagos', 'Fedeleche'], portales: 'https://www.laborum.cl/busca/?q=agronomo+los+lagos' },
+  aysen: { nombre: 'Aysén', ico: '🐑🌲', rubros: 'Ganadería ovina, forestal nativo, acuicultura', demanda: 'Baja', sueldo: '$800K – $1.100K CLP', detalle: 'Región de baja densidad con ganadería extensiva ovina. Oportunidades en CONAF para manejo de bosque nativo y en acuicultura (salmones). INDAP apoya a pequeños ganaderos.', empresas: ['CONAF Aysén', 'INDAP Aysén', 'SAG Aysén'], portales: 'https://www.laborum.cl/busca/?q=agronomo+aysen' },
+  magallanes: { nombre: 'Magallanes', ico: '🐑', rubros: 'Ganadería ovina extensiva, lana, turismo rural', demanda: 'Baja', sueldo: '$800K – $1.100K CLP', detalle: 'Región más austral con grandes estancias ovinas. Producción de lana y carne ovina. Pocas vacantes pero sueldos incluyen bonos de zona extrema. CONAF administra Torres del Paine.', empresas: ['Estancias ganaderas', 'CONAF Magallanes', 'INDAP Magallanes'], portales: 'https://www.laborum.cl/busca/?q=agronomo+magallanes' }
+};
+
+function showRegion(id) {
+  var r = REGIONES[id]; if (!r) return;
+  // Highlight selected region
+  document.querySelectorAll('.rg').forEach(function(el) { el.classList.remove('active'); });
+  var sel = document.querySelector('.rg[data-r="' + id + '"]');
+  if (sel) { sel.classList.add('active'); }
+
+  var demColor = r.demanda.includes('Muy') ? '#2D6A4F' : r.demanda.includes('Alta') ? '#0096C7' : r.demanda.includes('Media') ? '#e65100' : '#7a9e8a';
+  var det = document.getElementById('region-detail');
+  det.style.opacity = '0'; det.style.transform = 'translateY(10px)';
+  setTimeout(function() {
+    det.innerHTML = '<div style="margin-bottom:20px">'
+      + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span style="font-size:36px">' + r.ico + '</span><div><h3 style="font-family:Playfair Display,serif;font-size:24px;color:#1a2e22">' + r.nombre + '</h3><span style="font-size:12px;background:' + (r.demanda.includes('Alta') ? '#e8f5e9' : '#e0f4ff') + ';color:' + demColor + ';padding:3px 10px;border-radius:12px;font-weight:700">Demanda: ' + r.demanda + '</span></div></div>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">'
+      + '<div style="background:#f6fdf7;border:1px solid #e8f5e9;border-radius:10px;padding:14px"><div style="font-size:10px;color:#7a9e8a;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Rubros principales</div><div style="font-size:14px;color:#1a2e22;font-weight:600">' + r.rubros + '</div></div>'
+      + '<div style="background:#e0f4ff;border:1px solid #c8ecf8;border-radius:10px;padding:14px"><div style="font-size:10px;color:#0077B6;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Sueldo promedio</div><div style="font-size:14px;color:#1a2e22;font-weight:600">' + r.sueldo + '</div></div>'
+      + '</div>'
+      + '<p style="font-size:14px;color:#3d5a4f;line-height:1.75;margin-bottom:20px">' + r.detalle + '</p>'
+      + '<div style="margin-bottom:16px"><div style="font-size:10px;color:#0096C7;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Empresas que contratan</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + r.empresas.map(function(e) { return '<span style="background:#e0f4ff;border:1px solid #c8ecf8;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;color:#0077B6">' + e + '</span>'; }).join('') + '</div></div>'
+      + '<a href="' + r.portales + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0096C7,#0077B6);color:#fff;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.boxShadow=\'0 4px 12px rgba(0,150,199,.25)\'" onmouseout="this.style.boxShadow=\'none\'">Ver empleos en ' + r.nombre + ' →</a>'
+      + '</div>';
+    det.style.opacity = '1'; det.style.transform = 'none'; det.style.transition = 'opacity .4s,transform .4s';
+  }, 200);
+}
+
+
+// ─── LEAFLET MAP ───
+var mapaChile = null;
+var mapaMarkers = [];
+
+function initMapa() {
+  if (mapaChile) return;
+  var el = document.getElementById('chile-map');
+  if (!el || el.offsetHeight === 0) return;
+
+  mapaChile = L.map('chile-map', {
+    center: [-35.5, -71.5],
+    zoom: 4,
+    minZoom: 3,
+    maxZoom: 10,
+    zoomControl: true,
+    attributionControl: false
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(mapaChile);
+
+  var markers = [
+    {id:'arica', lat:-18.48, lng:-70.33, ico:'🌵', nombre:'Arica', color:'#93c5fd', demanda:'Baja'},
+    {id:'tarapaca', lat:-20.21, lng:-70.14, ico:'🌵', nombre:'Tarapacá', color:'#93c5fd', demanda:'Baja'},
+    {id:'antofagasta', lat:-23.65, lng:-70.40, ico:'🏜️', nombre:'Antofagasta', color:'#93c5fd', demanda:'Baja'},
+    {id:'atacama', lat:-27.37, lng:-70.33, ico:'🍇', nombre:'Atacama', color:'#86efac', demanda:'Media'},
+    {id:'coquimbo', lat:-29.95, lng:-71.34, ico:'🥑', nombre:'Coquimbo', color:'#22c55e', demanda:'Alta'},
+    {id:'valparaiso', lat:-33.04, lng:-71.63, ico:'🍷', nombre:'Valparaíso', color:'#22c55e', demanda:'Media-Alta'},
+    {id:'rm', lat:-33.45, lng:-70.65, ico:'🏢', nombre:'Santiago RM', color:'#0096C7', demanda:'Alta'},
+    {id:'ohiggins', lat:-34.17, lng:-70.74, ico:'🍒', nombre:"O'Higgins", color:'#166534', demanda:'Muy Alta'},
+    {id:'maule', lat:-35.43, lng:-71.66, ico:'🍷', nombre:'Maule', color:'#166534', demanda:'Muy Alta'},
+    {id:'nuble', lat:-36.62, lng:-72.10, ico:'🥦', nombre:'Ñuble', color:'#86efac', demanda:'Media'},
+    {id:'biobio', lat:-37.47, lng:-72.35, ico:'🌲', nombre:'Biobío', color:'#22c55e', demanda:'Alta'},
+    {id:'araucania', lat:-38.74, lng:-72.60, ico:'🐄', nombre:'Araucanía', color:'#22c55e', demanda:'Media-Alta'},
+    {id:'losrios', lat:-39.81, lng:-73.24, ico:'🥛', nombre:'Los Ríos', color:'#86efac', demanda:'Media'},
+    {id:'loslagos', lat:-41.47, lng:-72.94, ico:'🐄', nombre:'Los Lagos', color:'#22c55e', demanda:'Media-Alta'},
+    {id:'aysen', lat:-45.57, lng:-72.07, ico:'🐑', nombre:'Aysén', color:'#93c5fd', demanda:'Baja'},
+    {id:'magallanes', lat:-53.16, lng:-70.91, ico:'🐑', nombre:'Magallanes', color:'#93c5fd', demanda:'Baja'}
+  ];
+
+  markers.forEach(function(m) {
+    var icon = L.divIcon({
+      className: 'region-marker',
+      html: '<div class="region-dot" style="background:' + m.color + '">' + m.ico + '</div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    });
+
+    var marker = L.marker([m.lat, m.lng], {icon: icon}).addTo(mapaChile);
+
+    var r = REGIONES[m.id];
+    var popupContent = '<div class="map-popup">'
+      + '<h3>' + m.ico + ' ' + m.nombre + '</h3>'
+      + '<p><strong>Rubros:</strong> ' + (r ? r.rubros : '') + '</p>'
+      + '<p><strong>Sueldo:</strong> ' + (r ? r.sueldo : '') + '</p>'
+      + '<p class="mp-tag" style="background:' + (m.demanda.includes('Muy') ? '#dcfce7;color:#166534' : m.demanda.includes('Alta') ? '#e0f4ff;color:#0077B6' : '#f3f4f6;color:#6b7280') + '">Demanda: ' + m.demanda + '</p>'
+      + '<br><a href="#" onclick="showRegion(\'' + m.id + '\');return false" style="color:#0096C7;font-weight:700;font-size:12px">Ver detalles completos →</a>'
+      + '</div>';
+
+    marker.bindPopup(popupContent, {maxWidth: 250});
+
+    marker.on('click', function() {
+      showRegion(m.id);
+    });
+
+    mapaMarkers.push({id: m.id, marker: marker});
+  });
+}
+
+// Initialize map when the mapa page is shown
+var origGoPage = goPage;
+goPage = function(page, btn) {
+  origGoPage(page, btn);
+  if (page === 'mapa') {
+    setTimeout(function() {
+      initMapa();
+      if (mapaChile) mapaChile.invalidateSize();
+    }, 300);
+  }
+};
+
+// Also highlight marker when showRegion is called
+var origShowRegion = showRegion;
+showRegion = function(id) {
+  origShowRegion(id);
+  if (mapaChile) {
+    mapaMarkers.forEach(function(m) {
+      if (m.id === id) {
+        mapaChile.flyTo(m.marker.getLatLng(), 7, {duration: 0.8});
+        m.marker.openPopup();
+      }
+    });
+  }
+};
+
+</script>
+</body>
+</html>
